@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const TOTAL_FRAMES = 80;
+const TOTAL_FRAMES = 120;
 
 export interface HeroProps {
   data?: {
@@ -36,14 +36,14 @@ export default function Hero({ data }: HeroProps = {}) {
   const targetFrameRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
 
-  // Preload all 80 frames into memory
+  // Preload all 120 frames into memory
   useEffect(() => {
     let loaded = 0;
     const imgs: HTMLImageElement[] = [];
 
     for (let i = 0; i < TOTAL_FRAMES; i++) {
       const img = new window.Image();
-      const numStr = i.toString().padStart(2, "0");
+      const numStr = i.toString().padStart(3, "0");
       img.src = `/home/hero-frames/frame_${numStr}.jpg`;
       img.onload = () => {
         loaded++;
@@ -93,7 +93,7 @@ export default function Hero({ data }: HeroProps = {}) {
     const renderLoop = () => {
       const diff = targetFrameRef.current - currentFrameRef.current;
       if (Math.abs(diff) > 0.01) {
-        currentFrameRef.current += diff * 0.10;
+        currentFrameRef.current += diff * 0.11;
         const frameToDraw = Math.min(
           Math.max(Math.round(currentFrameRef.current), 0),
           TOTAL_FRAMES - 1
@@ -135,7 +135,8 @@ export default function Hero({ data }: HeroProps = {}) {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  // Freezes Hero in place: wheel event directly scrubs through all 80 frames smoothly
+  // Freezes Hero in place: wheel event directly scrubs through all 120 frames smoothly
+  // Slower, cinematic scroll speed calibrated so video does not finish too quickly
   // Only after video finishes (progress = 1.0) does scroll proceed downward to next section
   // When scrolling back up, video plays in reverse back to 0.0 before scrolling above
   useEffect(() => {
@@ -153,7 +154,8 @@ export default function Hero({ data }: HeroProps = {}) {
 
       if (scrollingDown && progressRef.current < 1) {
         e.preventDefault();
-        const step = Math.min(Math.max(Math.abs(delta) / 3600, 0.005), 0.022);
+        // Calibrated balanced scroll step: slightly faster and more responsive
+        const step = Math.min(Math.max(Math.abs(delta) / 6000, 0.0025), 0.0125);
         const next = Math.min(progressRef.current + step, 1);
         progressRef.current = next;
 
@@ -163,7 +165,7 @@ export default function Hero({ data }: HeroProps = {}) {
         );
       } else if (scrollingUp && progressRef.current > 0) {
         e.preventDefault();
-        const step = Math.min(Math.max(Math.abs(delta) / 3600, 0.005), 0.022);
+        const step = Math.min(Math.max(Math.abs(delta) / 6000, 0.0025), 0.0125);
         const next = Math.max(progressRef.current - step, 0);
         progressRef.current = next;
 
@@ -174,9 +176,47 @@ export default function Hero({ data }: HeroProps = {}) {
       }
     };
 
+    let touchStartY = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const rect = hero.getBoundingClientRect();
+      const inView = rect.top <= 10 && rect.bottom >= window.innerHeight * 0.8;
+      if (!inView) return;
+
+      const touchY = e.touches[0].clientY;
+      const delta = touchStartY - touchY;
+      touchStartY = touchY;
+
+      if (delta > 0 && progressRef.current < 1) {
+        if (e.cancelable) e.preventDefault();
+        const step = Math.min(Math.max(Math.abs(delta) / 600, 0.003), 0.013);
+        const next = Math.min(progressRef.current + step, 1);
+        progressRef.current = next;
+        targetFrameRef.current = Math.min(
+          Math.floor(next * (TOTAL_FRAMES - 1)),
+          TOTAL_FRAMES - 1
+        );
+      } else if (delta < 0 && progressRef.current > 0) {
+        if (e.cancelable) e.preventDefault();
+        const step = Math.min(Math.max(Math.abs(delta) / 600, 0.003), 0.013);
+        const next = Math.max(progressRef.current - step, 0);
+        progressRef.current = next;
+        targetFrameRef.current = Math.min(
+          Math.floor(next * (TOTAL_FRAMES - 1)),
+          TOTAL_FRAMES - 1
+        );
+      }
+    };
+
     window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
     return () => {
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
     };
   }, []);
 
