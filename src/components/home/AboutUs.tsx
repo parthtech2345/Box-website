@@ -144,7 +144,7 @@ export default function AboutUs({ data }: { data?: any } = {}) {
   return (
     <section
       id="about"
-      className="w-full bg-[#FFFFFF] py-14 sm:py-14 lg:py-14 border-b border-[#E4DED3] overflow-hidden"
+      className="relative z-10 w-full bg-[#FFFFFF] py-14 sm:py-16 lg:py-20 rounded-t-[40px] sm:rounded-t-[56px] lg:rounded-t-[64px] border-t-2 border-[#D1B48C]/40 border-b border-[#E4DED3] overflow-hidden shadow-[0_-15px_25px_-12px_rgba(0,0,0,0.3)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 

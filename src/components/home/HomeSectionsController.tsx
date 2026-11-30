@@ -40,11 +40,15 @@ export default function HomeSectionsController() {
 
   return (
     <>
-      {/* 2. Hero Section */}
-      <Hero data={sections["hero"]} />
+      {/* Isolated Hero & About Us Overlap Container:
+          Hero is sticky strictly within this wrapper and ends when About Us ends */}
+      <div className="relative">
+        {/* 2. Hero Section */}
+        <Hero data={sections["hero"]} />
 
-      {/* Section 1: Company Introduction & Animated Statistics */}
-      <AboutUs data={sections["about-us"]} />
+        {/* Section 1: Company Introduction & Animated Statistics - Overlaps Hero */}
+        <AboutUs data={sections["about-us"]} />
+      </div>
 
       {/* Section 2: Product Categories */}
       <ProductCategories data={sections["product-categories"]} />

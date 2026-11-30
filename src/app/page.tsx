@@ -9,7 +9,7 @@ export default function Home() {
       {/* 1. Header & Navigation with Utility Strip */}
       <Header />
 
-      <main className="flex-1 flex flex-col overflow-x-hidden">
+      <main className="flex-1 flex flex-col overflow-x-clip">
         <Suspense fallback={null}>
           <HomeSectionsController />
         </Suspense>

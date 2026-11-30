@@ -29,6 +29,18 @@ export default function Hero({ data }: HeroProps = {}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const [imagesLoaded, setImagesLoaded] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+
+  // Track window scroll for parallax depth when About section overlaps
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY <= window.innerHeight * 1.5) {
+        setScrollY(window.scrollY);
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Animation & Frame tracking state
   const progressRef = useRef(0); // 0.0 to 1.0
@@ -164,15 +176,18 @@ export default function Hero({ data }: HeroProps = {}) {
           TOTAL_FRAMES - 1
         );
       } else if (scrollingUp && progressRef.current > 0) {
-        e.preventDefault();
-        const step = Math.min(Math.max(Math.abs(delta) / 6000, 0.0025), 0.0125);
-        const next = Math.max(progressRef.current - step, 0);
-        progressRef.current = next;
+        // Only scrub video backward when page is scrolled back to the top
+        if (window.scrollY <= 5) {
+          e.preventDefault();
+          const step = Math.min(Math.max(Math.abs(delta) / 6000, 0.0025), 0.0125);
+          const next = Math.max(progressRef.current - step, 0);
+          progressRef.current = next;
 
-        targetFrameRef.current = Math.min(
-          Math.floor(next * (TOTAL_FRAMES - 1)),
-          TOTAL_FRAMES - 1
-        );
+          targetFrameRef.current = Math.min(
+            Math.floor(next * (TOTAL_FRAMES - 1)),
+            TOTAL_FRAMES - 1
+          );
+        }
       }
     };
 
@@ -199,14 +214,16 @@ export default function Hero({ data }: HeroProps = {}) {
           TOTAL_FRAMES - 1
         );
       } else if (delta < 0 && progressRef.current > 0) {
-        if (e.cancelable) e.preventDefault();
-        const step = Math.min(Math.max(Math.abs(delta) / 600, 0.003), 0.013);
-        const next = Math.max(progressRef.current - step, 0);
-        progressRef.current = next;
-        targetFrameRef.current = Math.min(
-          Math.floor(next * (TOTAL_FRAMES - 1)),
-          TOTAL_FRAMES - 1
-        );
+        if (window.scrollY <= 5) {
+          if (e.cancelable) e.preventDefault();
+          const step = Math.min(Math.max(Math.abs(delta) / 600, 0.003), 0.013);
+          const next = Math.max(progressRef.current - step, 0);
+          progressRef.current = next;
+          targetFrameRef.current = Math.min(
+            Math.floor(next * (TOTAL_FRAMES - 1)),
+            TOTAL_FRAMES - 1
+          );
+        }
       }
     };
 
@@ -220,81 +237,103 @@ export default function Hero({ data }: HeroProps = {}) {
     };
   }, []);
 
+  // Dynamic parallax dimming & subtle scale-down as the About section overlaps
+  const dimOpacity =
+    typeof window !== "undefined" && window.innerHeight > 0
+      ? Math.min((scrollY / window.innerHeight) * 0.5, 0.4)
+      : 0;
+  const scale =
+    typeof window !== "undefined" && window.innerHeight > 0
+      ? Math.max(1 - (scrollY / window.innerHeight) * 0.04, 0.96)
+      : 1;
+
   return (
     <section
       id="hero"
       ref={heroRef}
-      className="relative w-full h-screen min-h-[600px] bg-[#1A1816] overflow-hidden select-none border-b border-[#E4DED3]"
+      className="sticky top-0 z-0 w-full h-screen min-h-[600px] bg-[#1A1816] overflow-hidden select-none"
       aria-label="Aavrit Packaging Hero Manufacturing"
     >
-      {/* 1. Image Mode */}
-      {isImageMode ? (
-        <div className="absolute inset-0 w-full h-full">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={data?.imageUrl && data.imageUrl.trim() !== "" ? data.imageUrl : "/home/company img.png"}
-            alt={data?.title || "Aavrit Corrugated Packaging"}
-            className="w-full h-full object-cover object-center block"
-          />
-          {/* Optional Ambient Gradient and Hero Text if configured */}
-          {data?.title && (
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40 flex items-center justify-center p-6 sm:p-12 text-center">
-              <div className="max-w-4xl space-y-4">
-                <span className="inline-block px-3.5 py-1 rounded-full bg-[#D1B48C]/20 border border-[#D1B48C]/40 text-[#D1B48C] text-xs font-bold uppercase tracking-widest">
-                  Industrial Packaging Excellence
-                </span>
-                <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
-                  {data.title}
-                </h1>
-                {data.subtitle && (
-                  <p className="text-sm sm:text-lg text-white/85 max-w-2xl mx-auto font-normal leading-relaxed">
-                    {data.subtitle}
-                  </p>
-                )}
-                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                  {data.primaryButtonText && (
-                    <Link
-                      href={data.primaryButtonLink || "/products"}
-                      className="px-6 py-3 rounded-xl bg-[#E97835] hover:bg-[#d46726] text-white text-xs sm:text-sm font-bold transition-all shadow-lg flex items-center gap-2"
-                    >
-                      <span>{data.primaryButtonText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+      {/* 3D Parallax Media Container */}
+      <div
+        className="w-full h-full will-change-transform origin-center"
+        style={{ transform: `scale(${scale})` }}
+      >
+        {/* 1. Image Mode */}
+        {isImageMode ? (
+          <div className="absolute inset-0 w-full h-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={data?.imageUrl && data.imageUrl.trim() !== "" ? data.imageUrl : "/home/company img.png"}
+              alt={data?.title || "Aavrit Corrugated Packaging"}
+              className="w-full h-full object-cover object-center block"
+            />
+            {/* Optional Ambient Gradient and Hero Text if configured */}
+            {data?.title && (
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40 flex items-center justify-center p-6 sm:p-12 text-center">
+                <div className="max-w-4xl space-y-4">
+                  <span className="inline-block px-3.5 py-1 rounded-full bg-[#D1B48C]/20 border border-[#D1B48C]/40 text-[#D1B48C] text-xs font-bold uppercase tracking-widest">
+                    Industrial Packaging Excellence
+                  </span>
+                  <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+                    {data.title}
+                  </h1>
+                  {data.subtitle && (
+                    <p className="text-sm sm:text-lg text-white/85 max-w-2xl mx-auto font-normal leading-relaxed">
+                      {data.subtitle}
+                    </p>
                   )}
-                  {data.secondaryButtonText && (
-                    <Link
-                      href={data.secondaryButtonLink || "/contact"}
-                      className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 text-xs sm:text-sm font-bold transition-all"
-                    >
-                      <span>{data.secondaryButtonText}</span>
-                    </Link>
-                  )}
+                  <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    {data.primaryButtonText && (
+                      <Link
+                        href={data.primaryButtonLink || "/products"}
+                        className="px-6 py-3 rounded-xl bg-[#E97835] hover:bg-[#d46726] text-white text-xs sm:text-sm font-bold transition-all shadow-lg flex items-center gap-2"
+                      >
+                        <span>{data.primaryButtonText}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    )}
+                    {data.secondaryButtonText && (
+                      <Link
+                        href={data.secondaryButtonLink || "/contact"}
+                        className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 text-xs sm:text-sm font-bold transition-all"
+                      >
+                        <span>{data.secondaryButtonText}</span>
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-      ) : isCustomVideo && data?.videoUrl && data.videoUrl.trim() !== "" ? (
-        /* 2. Custom Uploaded Video File (MP4/WebM) */
-        <div className="absolute inset-0 w-full h-full">
-          <video
-            src={data.videoUrl}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover object-center block"
-          />
-        </div>
-      ) : (
-        /* 3. Default Interactive 80-Frame Scroll Scrubbing Video */
-        <div className="absolute inset-0 w-full h-full">
-          <canvas
-            ref={canvasRef}
-            className="w-full h-full object-cover object-center block"
-          />
-        </div>
-      )}
+            )}
+          </div>
+        ) : isCustomVideo && data?.videoUrl && data.videoUrl.trim() !== "" ? (
+          /* 2. Custom Uploaded Video File (MP4/WebM) */
+          <div className="absolute inset-0 w-full h-full">
+            <video
+              src={data.videoUrl}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover object-center block"
+            />
+          </div>
+        ) : (
+          /* 3. Default Interactive 120-Frame Scroll Scrubbing Video */
+          <div className="absolute inset-0 w-full h-full">
+            <canvas
+              ref={canvasRef}
+              className="w-full h-full object-cover object-center block"
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Cinematic Parallax Darkening Vignette as About Us card overlaps */}
+      <div
+        className="absolute inset-0 bg-black pointer-events-none transition-opacity duration-75 z-10"
+        style={{ opacity: dimOpacity }}
+      />
     </section>
   );
 }
