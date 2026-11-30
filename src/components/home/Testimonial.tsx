@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Quote, Building2, MapPin } from "lucide-react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import { TESTIMONIALS } from "@/data/testimonials";
 
 export default function Testimonial({ data }: { data?: any } = {}) {
@@ -70,9 +71,11 @@ export default function Testimonial({ data }: { data?: any } = {}) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "What Our Partners Say"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

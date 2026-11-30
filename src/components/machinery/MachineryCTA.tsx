@@ -6,6 +6,7 @@ import { ArrowRight, Phone, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MachineryCTAItem } from "@/lib/machineryData";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface MachineryCTAProps {
   data?: MachineryCTAItem | null;
@@ -16,11 +17,16 @@ export default function MachineryCTA({ data }: MachineryCTAProps = {}) {
   const cardRef = useRef<HTMLDivElement | null>(null);
 
   const badge = data?.badge || "PACKAGING & PLANT EXPERTISE";
-  const title = data?.title || "Looking for Reliable";
-  const highlightText = data?.highlightText || "Packaging Solutions?";
+  const rawTitle = data?.title || "Schedule a Factory Visit";
+  const highlightText = data?.highlightText || "";
+  let displayTitle = rawTitle.trim();
+  if (highlightText && displayTitle.toLowerCase().endsWith(highlightText.toLowerCase())) {
+    displayTitle = displayTitle.slice(0, -highlightText.length).trim();
+  }
+  const headingText = highlightText ? `${displayTitle} ${highlightText}`.replace(/\s+/g, " ").trim() : displayTitle;
   const description =
     data?.description ||
-    "Explore our manufacturing capabilities and discuss your packaging requirements with our engineering and production team.";
+    "Tour our manufacturing plant or discuss packaging specifications with our engineering team.";
   const buttonText = data?.buttonText || "Contact Our Team";
   const buttonLink = data?.buttonLink || "/#contact";
   const phone = data?.phone || "+91 98765 43210";
@@ -71,15 +77,18 @@ export default function MachineryCTA({ data }: MachineryCTAProps = {}) {
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
             {/* Left Content */}
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 text-[#A65D32] text-[11px] font-bold uppercase tracking-wider mb-3">
-                <Sparkles className="w-3 h-3 text-[#A65D32]" />
-                <span>{badge}</span>
+              <div className="block mb-3">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 text-[#A65D32] text-[11px] font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3 text-[#A65D32]" />
+                  <span>{badge}</span>
+                </div>
               </div>
 
-              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] leading-tight mb-2.5">
-                {title}{" "}
-                {highlightText && <span className="text-[#A65D32]">{highlightText}</span>}
-              </h2>
+              <AnimatedWaveHeading
+                as="h2"
+                text={headingText}
+                className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] leading-tight mb-2.5 block"
+              />
 
               <p className="text-xs sm:text-sm text-[#62574D] leading-relaxed">
                 {description}

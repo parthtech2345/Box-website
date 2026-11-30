@@ -4,6 +4,7 @@ import React, { useRef, useEffect } from "react";
 import { MapPin, Navigation, Compass, ExternalLink } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface ContactLocationMapProps {
   data?: {
@@ -67,26 +68,25 @@ export default function ContactLocationMap({ data }: ContactLocationMapProps = {
         {/* Header 2-Column Split */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-[#E4DED3]">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {data?.badge || "PLANT ACCESSIBILITY"}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {data?.badge || "PLANT ACCESSIBILITY"}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {data?.title || (
-                <>
-                  Find Our <br className="hidden sm:inline" />
-                  <span className="text-[#A65D32]">Manufacturing Plant</span>
-                </>
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={data?.title || "Our Manufacturing Plant"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+            />
           </div>
 
           <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
             <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {data?.subtitle || "Visit our manufacturing facility or use the interactive map below for route planning and dispatch logistics."}
+              {data?.subtitle || "Visit our facility or plan logistics routes using the interactive map below."}
             </p>
           </div>
         </div>

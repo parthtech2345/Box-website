@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export interface ContactFormFieldsData {
   section1Title?: string;
@@ -321,14 +322,16 @@ export default function ContactInquiryForm({ data }: ContactInquiryFormProps = {
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 {/* Form Header */}
                 <div className="border-b border-[#E4DED3] pb-5">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32] block mb-1">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32] block mb-1.5">
                     {data?.badge || "DIRECT INQUIRY DESK"}
                   </span>
-                  <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] tracking-tight">
-                    {data?.title || "Send Us Your Inquiry"}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#62574D] mt-1">
-                    {data?.description || "Tell us a little about your packaging requirements. Our team will review your inquiry and get back to you."}
+                  <AnimatedWaveHeading
+                    as="h2"
+                    text={data?.title || "Send Us Your Inquiry"}
+                    className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] tracking-tight block"
+                  />
+                  <p className="text-xs sm:text-sm text-[#62574D] mt-1.5">
+                    {data?.description || "Tell us your packaging specifications. Our team will review and reply within 24 hours."}
                   </p>
                 </div>
 

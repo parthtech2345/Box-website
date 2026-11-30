@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import {
   Ruler,
   Box as BoxIcon,
@@ -23,11 +24,11 @@ export default function CustomPackaging({ data }: { data?: any } = {}) {
   const [activeTab, setActiveTab] = useState<number>(0);
 
   const badgeText = data?.badge || "CUSTOM PACKAGING SOLUTIONS";
-  const titleText = data?.title || "Packaging Designed Around Your Needs.";
+  const titleText = data?.title || "Packaging Designed Around You";
   const subtitleText =
     data?.subtitle ||
     data?.description ||
-    "Every product has different packaging requirements. Tell us what you need, and we'll help create customized corrugated packaging solutions that fit your product, dimensions and business requirements.";
+    "Tailored dimensions, flute grades, and branding built to fit your products.";
   const conceptTitleText = data?.conceptTitle || "Precision Kraft Engineering from Concept to Prototype";
   const conceptDescText =
     data?.conceptDesc ||
@@ -140,23 +141,20 @@ export default function CustomPackaging({ data }: { data?: any } = {}) {
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badgeText}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badgeText}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText.includes("Around Your Needs") ? (
-                <>
-                  Packaging Designed <br className="hidden sm:inline" />
-                  <span className="text-[#A65D32]">Around Your Needs.</span>
-                </>
-              ) : (
-                titleText
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Packaging Designed Around You"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

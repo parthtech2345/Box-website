@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import { Plus, Minus } from "lucide-react";
 import { ABOUT_FAQS } from "./aboutFaqData";
 
@@ -11,7 +12,7 @@ export default function AboutFAQ({ data }: { data?: any }) {
   const title = data?.title || "Frequently Asked Questions";
   const subtitle =
     data?.subtitle ||
-    "Find answers to common questions about our company, packaging solutions and manufacturing approach.";
+    "Clear answers about our company, capabilities, and manufacturing standards.";
   const faqs = data?.faqs && data.faqs.length > 0 ? data.faqs : ABOUT_FAQS;
 
   const toggleFAQ = (idx: number) => {
@@ -31,25 +32,20 @@ export default function AboutFAQ({ data }: { data?: any }) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 mb-12 sm:mb-16 border-b border-[#E4DED3]">
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {title.includes(" ") ? (
-                <>
-                  {title.split(" ").slice(0, -1).join(" ")}{" "}
-                  <span className="text-[#A65D32]">
-                    {title.split(" ").slice(-1)[0]}
-                  </span>
-                </>
-              ) : (
-                title
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={title || "Frequently Asked Questions"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

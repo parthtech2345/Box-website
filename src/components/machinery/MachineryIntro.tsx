@@ -6,6 +6,7 @@ import { Cpu, ShieldCheck, Layers, Gauge, Target, Zap } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MachineryIntroData } from "@/lib/machineryData";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface MachineryIntroProps {
   data?: MachineryIntroData | null;
@@ -38,14 +39,20 @@ export default function MachineryIntro({ data }: MachineryIntroProps = {}) {
   const rightRef = useRef<HTMLDivElement | null>(null);
 
   const badge = data?.badge || "MANUFACTURING EXCELLENCE";
-  const title = data?.title || "Technology Behind";
-  const highlightText = data?.highlightText || "Every Box";
+  const rawTitle = data?.title || "Technology Behind Every Box";
+  const highlightText = data?.highlightText || "";
+  let displayTitle = rawTitle.trim();
+  if (highlightText && displayTitle.toLowerCase().endsWith(highlightText.toLowerCase())) {
+    displayTitle = displayTitle.slice(0, -highlightText.length).trim();
+  }
+  const headingText = highlightText ? `${displayTitle} ${highlightText}`.replace(/\s+/g, " ").trim() : displayTitle;
+
   const description1 =
     data?.description1 ||
-    "Our manufacturing process combines machinery, skilled operations, and quality-focused production methods to create corrugated packaging solutions for different industries.";
+    "High-speed corrugation lines and precision die-cutting engineered for consistent box strength.";
   const description2 =
     data?.description2 ||
-    "From heavy-duty industrial shipping containers to precision-folded e-commerce mailers, our facility integrates specialized machinery for corrugating, sheet pasting, high-definition flexo printing, rotary die-cutting, slitting, and automated joint assembly.";
+    "Specialized machinery for flexo printing, slotting, and automated assembly across multi-ply profiles.";
   const image = data?.image || "/Machinery/intro-machinery.png";
   const imageAlt = data?.imageAlt || "AAVRIT PACKAGING Modern Manufacturing Facility";
 
@@ -100,17 +107,20 @@ export default function MachineryIntro({ data }: MachineryIntroProps = {}) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Context & Overview */}
           <div ref={leftRef} className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight">
-              {title} <br />
-              {highlightText && <span className="text-[#A65D32]">{highlightText}</span>}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={headingText}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+            />
 
             <p className="text-base sm:text-lg text-[#62574D] font-normal leading-relaxed">
               {description1}

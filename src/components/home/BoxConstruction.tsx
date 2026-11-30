@@ -19,6 +19,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Card3DTilt from "@/components/ui/Card3DTilt";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 // --- TYPES ---
 interface PlyOption {
@@ -270,11 +271,11 @@ const SPECIFICATION_ICONS = [
 ];
 
 export default function BoxConstruction({ data }: { data?: any }) {
-  const badgeText = data?.badge || "PACKAGING KNOWLEDGE";
-  const titleText = data?.title || "Choose the Right Strength for Your Packaging";
+  const badgeText = data?.badge || "BOARD ARCHITECTURE";
+  const titleText = data?.title || "Choosing the Right Ply";
   const subtitleText =
     data?.subtitle ||
-    "Understanding box construction and material specifications helps you choose packaging that protects your products throughout storage and transportation.";
+    "Matching single, double, and triple wall strength to your payload.";
 
   const cutawaySubtitle = data?.cutawaySubtitle || "Anatomy of Strength";
   const cutawayTitle = data?.cutawayTitle || "The Science of 3-Layer Construction";
@@ -465,17 +466,11 @@ export default function BoxConstruction({ data }: { data?: any }) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText.includes("for Your Packaging") ? (
-                <>
-                  {titleText.replace("for Your Packaging", "").trim()}{" "}
-                  <br className="hidden sm:inline" />
-                  <span className="text-[#A65D32]">for Your Packaging</span>
-                </>
-              ) : (
-                titleText
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Choosing the Right Ply"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

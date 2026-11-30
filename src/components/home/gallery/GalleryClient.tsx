@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { X, ZoomIn, CheckCircle2, ArrowRight } from "lucide-react";
 import GalleryHero from "./GalleryHero";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import GalleryCTA from "./GalleryCTA";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -139,10 +140,12 @@ export default function GalleryClient({ data }: GalleryClientProps = {}) {
             <div key={idx} className="gallery-section-block space-y-6">
               {/* Category Heading matching Theme */}
               <div className="section-header flex items-center gap-3 pb-3 border-b border-[#E4DED3]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#A65D32]" />
-                <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] tracking-tight">
-                  {sec.category}
-                </h2>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#A65D32] shrink-0" />
+                <AnimatedWaveHeading
+                  as="h2"
+                  text={sec.category}
+                  className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] tracking-tight"
+                />
               </div>
 
               {/* Clean Image Grid: Image + Heading Only */}

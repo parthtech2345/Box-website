@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown, HelpCircle, MessageSquare } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export interface ContactFAQItem {
   question: string;
@@ -121,30 +122,19 @@ export default function ContactFAQs({ data }: ContactFAQsProps = {}) {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-8 mb-10 border-b border-[#E4DED3]"
         >
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] tracking-tight leading-tight">
-              {data?.title ? (
-                data.title.includes("Questions") ? (
-                  <>
-                    {data.title.replace("Questions", "")}
-                    <br />
-                    <span className="text-[#A65D32]">Questions</span>
-                  </>
-                ) : (
-                  data.title
-                )
-              ) : (
-                <>
-                  Frequently Asked <br />
-                  <span className="text-[#A65D32]">Questions</span>
-                </>
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={data?.title || "Frequently Asked Questions"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] tracking-tight leading-tight block"
+            />
           </div>
 
           <div className="lg:col-span-5 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">

@@ -394,9 +394,9 @@ export const DEFAULT_GALLERY_DATA: GalleryPageData = {
   },
   cta: {
     badge: "MANUFACTURING CAPABILITIES",
-    title: "Want to Explore Our Packaging Solutions?",
+    title: "Engineered Packaging Solutions",
     description:
-      "Discover our products and customized packaging solutions designed for different business requirements. From heavy industrial shipping to custom-printed retail mailers, we engineer packaging that protects.",
+      "Custom corrugated cartons, heavy-duty shipping containers, and protective retail mailers tailored to your needs.",
     primaryButtonText: "Explore Products",
     primaryButtonLink: "/products",
     secondaryButtonText: "Contact Us",

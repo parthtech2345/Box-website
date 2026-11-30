@@ -165,8 +165,8 @@ export const DEFAULT_SUSTAINABILITY_DATA: SustainabilityPageData = {
   },
   intro: {
     badge: "RESPONSIBLE PACKAGING",
-    title: "Why Sustainability",
-    highlightText: "Matters in Packaging",
+    title: "Why Sustainability Matters",
+    highlightText: "",
     paragraphs: [
       "Packaging plays an important role in protecting products during storage and transportation. However, the materials used, the way packaging is designed, and the manufacturing process also matter.",
       "Corrugated cardboard packaging offers a practical packaging option that can support material recovery and recycling systems when properly collected and processed. By focusing on smart dimensional planning and responsibly sourced paperboards, businesses can safeguard their goods while minimizing unnecessary material consumption.",
@@ -196,10 +196,10 @@ export const DEFAULT_SUSTAINABILITY_DATA: SustainabilityPageData = {
   },
   difference: {
     badge: "STRUCTURAL & RESOURCE ADVANTAGES",
-    title: "Why Corrugated Packaging",
-    highlightText: "Makes a Difference",
+    title: "The Corrugated Difference",
+    highlightText: "",
     subtitle:
-      "Corrugated board provides a balance of cushioning strength, structural stiffness, and material efficiency without relying on complex composite plastics.",
+      "Renewable fibers, circular recovery, and high compression strength without single-use plastics.",
     cards: [
       {
         code: "A",
@@ -245,10 +245,10 @@ export const DEFAULT_SUSTAINABILITY_DATA: SustainabilityPageData = {
   },
   manufacturing: {
     badge: "PRACTICAL PRODUCTION METHODOLOGY",
-    title: "Building Responsibility",
-    highlightText: "Into Every Stage",
+    title: "Responsible Manufacturing Workflow",
+    highlightText: "",
     subtitle:
-      "Responsible packaging manufacturing relies on disciplined workflows—from raw material planning to final inspection—ensuring materials are used effectively and scrap is captured for circular recovery.",
+      "Zero-waste trim recycling, water-based flexo inks, and energy-efficient corrugation.",
     stages: [
       {
         step: "01",
@@ -290,10 +290,10 @@ export const DEFAULT_SUSTAINABILITY_DATA: SustainabilityPageData = {
   },
   solutions: {
     badge: "RESPONSIBLE PACKAGING OPTIONS",
-    title: "Smarter Packaging Choices",
-    highlightText: "for Different Needs",
+    title: "Sustainable Packaging Solutions",
+    highlightText: "",
     subtitle:
-      "Every product has distinct structural demands. By tailoring dimensions, ply grades, and paperboards, packaging provides dependable protection with responsible material usage.",
+      "Bespoke box geometries, optimized calipers, and 100% recyclable mono-material designs.",
     solutions: [
       {
         title: "Custom-Sized Packaging",
@@ -343,10 +343,10 @@ export const DEFAULT_SUSTAINABILITY_DATA: SustainabilityPageData = {
   },
   wasteReduction: {
     badge: "PRACTICAL WASTE MINIMIZATION",
-    title: "Small Packaging Decisions.",
-    highlightText: "Meaningful Impact.",
+    title: "Reducing Packaging Waste",
+    highlightText: "",
     subtitle:
-      "Sustainable packaging does not require complex compromises. Making deliberate decisions during box dimensioning, board engineering, and trim handling generates noticeable efficiencies.",
+      "Right-sized dimensions, board optimization, and disciplined factory scrap recovery.",
     methods: [
       {
         num: "01",
@@ -388,10 +388,10 @@ export const DEFAULT_SUSTAINABILITY_DATA: SustainabilityPageData = {
   },
   faqs: {
     badge: "CLARITY & GUIDANCE",
-    title: "Frequently Asked Questions",
-    highlightText: "About Sustainable Packaging",
+    title: "Sustainability FAQs",
+    highlightText: "",
     subtitle:
-      "Clear, practical answers about paper-based materials, box recyclability, and responsible packaging design.",
+      "Common questions about circular materials, recycling protocols, and eco design.",
     faqs: [
       {
         question: "Are corrugated cardboard boxes recyclable?",
@@ -422,9 +422,9 @@ export const DEFAULT_SUSTAINABILITY_DATA: SustainabilityPageData = {
   },
   cta: {
     badge: "RESPONSIBLE COLLABORATION",
-    title: "Let's Make Better Packaging Choices Together.",
+    title: "Build Sustainable Packaging",
     description:
-      "Looking for packaging solutions that balance product protection, practical design, and responsible material choices? Talk to our team about your requirements.",
+      "Partner with our packaging team to engineer right-sized, fully recyclable carton solutions.",
     primaryButtonText: "Explore Our Products",
     primaryButtonLink: "/products",
     secondaryButtonText: "Contact Our Team",

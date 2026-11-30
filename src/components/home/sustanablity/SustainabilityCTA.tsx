@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Phone, Mail, Sparkles, Leaf } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import { SustainabilityCTAData, DEFAULT_SUSTAINABILITY_DATA } from "@/data/sustainabilityData";
 
 interface SustainabilityCTAProps {
@@ -16,7 +17,7 @@ export default function SustainabilityCTA({ data }: SustainabilityCTAProps = {})
 
   const fallback = DEFAULT_SUSTAINABILITY_DATA.cta!;
   const badge = data?.badge || fallback.badge;
-  const title = data?.title || fallback.title;
+  const title = (data?.title || fallback.title || "Build Sustainable Packaging").trim();
   const description = data?.description || fallback.description;
   const primaryButtonText = data?.primaryButtonText || fallback.primaryButtonText || "Explore Our Products";
   const primaryButtonLink = data?.primaryButtonLink || fallback.primaryButtonLink || "/products";
@@ -61,16 +62,20 @@ export default function SustainabilityCTA({ data }: SustainabilityCTAProps = {})
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             {/* Left Column: Heading and Description */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#78846A]/25 border border-[#78846A]/40 mb-1">
-                <Leaf className="w-3 h-3 text-[#D1B48C]" />
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#F5F2EB]">
-                  {badge}
-                </span>
+              <div className="block mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#78846A]/25 border border-[#78846A]/40">
+                  <Leaf className="w-3 h-3 text-[#D1B48C]" />
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#F5F2EB]">
+                    {badge}
+                  </span>
+                </div>
               </div>
 
-              <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight">
-                {title}
-              </h2>
+              <AnimatedWaveHeading
+                as="h2"
+                text={title}
+                className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight block"
+              />
 
               <p className="text-sm sm:text-base text-[#F5F2EB]/85 font-normal leading-relaxed max-w-xl">
                 {description}

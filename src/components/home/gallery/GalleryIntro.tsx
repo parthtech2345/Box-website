@@ -3,6 +3,7 @@
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export default function GalleryIntro() {
   const headerRef = useRef<HTMLDivElement | null>(null);
@@ -40,22 +41,25 @@ export default function GalleryIntro() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E4DED3]"
         >
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                OUR VISUAL SHOWCASE
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  OUR VISUAL SHOWCASE
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              A Closer Look at <br className="hidden sm:inline" />
-              <span className="text-[#A65D32]">AAVRIT PACKAGING</span>
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text="A Closer Look at AAVRIT PACKAGING"
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+            />
           </div>
 
           <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
             <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              Explore our collection of packaging products, manufacturing environments, machinery, and industry-specific solutions. Every image reflects an important part of our packaging and manufacturing journey.
+              Visual tour of our corrugated packaging, manufacturing facilities, machinery, and industrial solutions.
             </p>
           </div>
         </div>

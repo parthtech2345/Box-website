@@ -6,6 +6,7 @@ import { ArrowRight, Mail, Phone, PackageCheck } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GalleryCTAData, DEFAULT_GALLERY_DATA } from "@/data/galleryData";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface GalleryCTAProps {
   data?: GalleryCTAData | null;
@@ -16,11 +17,12 @@ export default function GalleryCTA({ data }: GalleryCTAProps = {}) {
   const ctaRef = useRef<HTMLElement | null>(null);
 
   const badge = data?.badge || fallback.badge || "MANUFACTURING CAPABILITIES";
-  const title = data?.title || fallback.title || "Want to Explore Our Packaging Solutions?";
+  const rawTitle = data?.title || fallback.title || "Engineered Packaging Solutions";
+  const title = rawTitle.trim();
   const description =
     data?.description ||
     fallback.description ||
-    "Discover our products and customized packaging solutions designed for different business requirements. From heavy industrial shipping to custom-printed retail mailers, we engineer packaging that protects.";
+    "Custom corrugated cartons, heavy-duty shipping containers, and protective retail mailers tailored to your needs.";
   const primaryButtonText = data?.primaryButtonText || fallback.primaryButtonText || "Explore Products";
   const primaryButtonLink = data?.primaryButtonLink || fallback.primaryButtonLink || "/products";
   const secondaryButtonText = data?.secondaryButtonText || fallback.secondaryButtonText || "Contact Us";
@@ -64,16 +66,20 @@ export default function GalleryCTA({ data }: GalleryCTAProps = {}) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             {/* Left Column: Heading & Context */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/25 border border-[#A65D32]/40 mb-1">
-                <PackageCheck className="w-3.5 h-3.5 text-[#D1B48C]" />
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#F5F2EB]">
-                  {badge}
-                </span>
+              <div className="block mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/25 border border-[#A65D32]/40">
+                  <PackageCheck className="w-3.5 h-3.5 text-[#D1B48C]" />
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#F5F2EB]">
+                    {badge}
+                  </span>
+                </div>
               </div>
 
-              <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight">
-                {title}
-              </h2>
+              <AnimatedWaveHeading
+                as="h2"
+                text={title}
+                className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight block"
+              />
 
               <p className="text-sm sm:text-base text-[#F5F2EB]/85 font-normal leading-relaxed max-w-xl">
                 {description}

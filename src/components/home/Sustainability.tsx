@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Recycle, Box, SlidersHorizontal, Leaf, Sparkles, CheckCircle2 } from "lucide-react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import PackagingConveyorAnimation from "./PackagingConveyorAnimation";
 
 interface SustainabilityPrinciple {
@@ -53,10 +54,10 @@ const PRINCIPLE_ICONS = [Recycle, Box, SlidersHorizontal, Leaf];
 
 export default function Sustainability({ data }: { data?: any }) {
   const badge = data?.badge || "RESPONSIBLE PACKAGING";
-  const title = data?.title || "Better Packaging. Thoughtful Choices.";
+  const title = data?.title || "Packaging with Purpose";
   const subtitle =
     data?.subtitle ||
-    "Good packaging does more than protect products. Thoughtful material selection and efficient design can help reduce unnecessary packaging and support more responsible resource use.";
+    "Renewable paper materials, right-sized designs, and 100% recyclable boxes.";
   const mediaTitle = data?.mediaTitle || "Sustainable Packaging in Motion";
   const mediaUrl =
     data?.mediaUrl ||
@@ -125,17 +126,11 @@ export default function Sustainability({ data }: { data?: any }) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {title.includes("Thoughtful Choices.") ? (
-                <>
-                  {title.replace("Thoughtful Choices.", "").trim()}{" "}
-                  <br className="hidden sm:inline" />
-                  <span className="text-[#A65D32]">Thoughtful Choices.</span>
-                </>
-              ) : (
-                title
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={title || "Packaging with Purpose"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

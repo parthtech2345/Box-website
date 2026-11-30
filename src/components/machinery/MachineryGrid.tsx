@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { MACHINERY_DATA, MachineItem } from "@/data/machineryData";
 import { MachineryGridHeaderData } from "@/lib/machineryData";
 import Card3DTilt from "@/components/ui/Card3DTilt";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -22,17 +23,18 @@ export default function MachineryGrid({ machines, headerData }: MachineryGridPro
 
   const items = machines && machines.length > 0 ? machines : MACHINERY_DATA;
   const badge = headerData?.badge || "CORE PLANT INFRASTRUCTURE";
-  const rawTitle = headerData?.title || "Our Machinery &";
-  const highlightText = headerData?.highlightText || "Equipment";
+  const rawTitle = headerData?.title || "Our Machinery Fleet";
+  const highlightText = headerData?.highlightText || "";
   const subtitle =
     headerData?.subtitle ||
-    "Explore the dedicated machinery operating in our manufacturing plant, engineered to produce high-end corrugated cartons with precision, speed, and durability.";
+    "Industrial-scale corrugation equipment engineered for high-volume packaging production.";
 
   // Prevent repetition if title already includes or ends with highlightText
   let displayTitle = rawTitle.trim();
   if (highlightText && displayTitle.toLowerCase().endsWith(highlightText.toLowerCase())) {
     displayTitle = displayTitle.slice(0, -highlightText.length).trim();
   }
+  const headingText = highlightText ? `${displayTitle} ${highlightText}`.replace(/\s+/g, " ").trim() : displayTitle;
 
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current) return;
@@ -93,17 +95,20 @@ export default function MachineryGrid({ machines, headerData }: MachineryGridPro
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-12 border-b border-[#E4DED3]"
         >
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#202A2E] leading-tight tracking-tight">
-              {displayTitle}{" "}
-              {highlightText && <span className="text-[#A65D32]">{highlightText}</span>}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={headingText}
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#202A2E] leading-tight tracking-tight block"
+            />
           </div>
 
           <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">

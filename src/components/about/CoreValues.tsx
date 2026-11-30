@@ -5,13 +5,14 @@ import { CORE_VALUES_DATA } from "./coreValuesData";
 import { Layers } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export default function CoreValues({ data }: { data?: any }) {
   const badge = data?.badge || "OUR CORE VALUES";
-  const title = data?.title || "What We Stand For Shapes Everything We Do.";
+  const title = data?.title || "Our Core Values";
   const subtitle =
     data?.subtitle ||
-    "Our values guide the way we work, the solutions we create and the relationships we build. Much like corrugated cardboard derives its integrity from synchronized paper layers, our company culture is reinforced by each core principle.";
+    "The guiding principles that shape our craftsmanship, culture, and client trust.";
   const values =
     data?.values && data.values.length > 0 ? data.values : CORE_VALUES_DATA;
 
@@ -114,16 +115,20 @@ export default function CoreValues({ data }: { data?: any }) {
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {title}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={title || "Our Core Values"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

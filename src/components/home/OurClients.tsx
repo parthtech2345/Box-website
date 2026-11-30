@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import { CLIENT_PARTNERS } from "@/data/clients";
 
 export default function OurClients({ data }: { data?: any } = {}) {
@@ -24,16 +25,20 @@ export default function OurClients({ data }: { data?: any } = {}) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E4DED3]">
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badgeText}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badgeText}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#202A2E] leading-tight">
-              {titleText}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Trusted by Businesses"}
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#202A2E] leading-tight block"
+            />
           </div>
 
           {/* Right Column: Context Description */}

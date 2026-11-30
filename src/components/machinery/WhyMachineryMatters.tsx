@@ -5,6 +5,7 @@ import { Zap, ShieldCheck, Target, CheckCircle2, Cpu } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MachineryWhyMattersData } from "@/lib/machineryData";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface WhyMachineryMattersProps {
   data?: MachineryWhyMattersData | null;
@@ -35,11 +36,16 @@ export default function WhyMachineryMatters({ data }: WhyMachineryMattersProps =
   const blocksRef = useRef<HTMLDivElement | null>(null);
 
   const badge = data?.badge || "OPERATIONAL ADVANTAGE";
-  const title = data?.title || "Supporting Consistent";
-  const highlightText = data?.highlightText || "Manufacturing";
+  const rawTitle = data?.title || "Built for Consistent Precision";
+  const highlightText = data?.highlightText || "";
+  let displayTitle = rawTitle.trim();
+  if (highlightText && displayTitle.toLowerCase().endsWith(highlightText.toLowerCase())) {
+    displayTitle = displayTitle.slice(0, -highlightText.length).trim();
+  }
+  const headingText = highlightText ? `${displayTitle} ${highlightText}`.replace(/\s+/g, " ").trim() : displayTitle;
   const subtitle =
     data?.subtitle ||
-    "Our machinery investments focus on dimensional repeatability, material integrity, and dependable corrugated box fabrication.";
+    "Calibrated slotting, uniform fluting, and continuous quality inspection in every batch.";
 
   const blocks =
     data?.blocks && data.blocks.length > 0
@@ -85,16 +91,20 @@ export default function WhyMachineryMatters({ data }: WhyMachineryMattersProps =
           ref={headerRef}
           className="max-w-2xl text-center mx-auto mb-12 sm:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-              {badge}
-            </span>
+          <div className="block mb-3.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                {badge}
+              </span>
+            </div>
           </div>
 
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#202A2E] leading-tight mb-3">
-            {title} {highlightText && <span className="text-[#A65D32]">{highlightText}</span>}
-          </h2>
+          <AnimatedWaveHeading
+            as="h2"
+            text={headingText}
+            className="font-heading font-bold text-3xl sm:text-4xl text-[#202A2E] leading-tight mb-3 block"
+          />
           <p className="text-sm sm:text-base text-[#62574D] leading-relaxed">
             {subtitle}
           </p>

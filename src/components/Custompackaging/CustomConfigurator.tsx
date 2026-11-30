@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface CustomConfiguratorProps {
   data?: {
@@ -48,10 +49,10 @@ export default function CustomConfigurator({ data }: CustomConfiguratorProps = {
   const previewRef = useRef<HTMLDivElement | null>(null);
 
   const badge = data?.badge || "INTERACTIVE CONFIGURATOR";
-  const title = data?.title || "Configure Your Custom Box Specifications";
+  const title = data?.title || "Configure Your Box";
   const subtitle =
     data?.subtitle ||
-    "Input your box size, preferred wall ply, and printing requirements to generate an instant engineering summary and request an expedited quotation.";
+    "Select dimensions, wall ply, and printing for an instant specification summary.";
   const submitButtonText =
     data?.submitButtonText || "Calculate & Request Specification Sheet";
   const successMessage =
@@ -142,16 +143,20 @@ export default function CustomConfigurator({ data }: CustomConfiguratorProps = {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-12 border-b border-[#E4DED3]"
         >
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <Calculator className="w-3.5 h-3.5 text-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <Calculator className="w-3.5 h-3.5 text-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {title}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={title || "Configure Your Box"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+            />
           </div>
 
           <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">

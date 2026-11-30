@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Sparkles, Compass, CheckCircle2, ShieldCheck, HeartHandshake } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export default function SustainabilityVision() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -83,13 +84,15 @@ export default function SustainabilityVision() {
             </div>
 
             {/* Heading */}
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight tracking-tight mb-4">
-              Moving Towards a More Responsible Packaging Future
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text="Responsible Packaging Future"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight tracking-tight mb-4 block"
+            />
 
             {/* Description */}
             <p className="text-sm sm:text-base lg:text-lg text-[#F5F2EB]/90 font-normal leading-relaxed mb-8 max-w-3xl">
-              We believe better packaging decisions begin with understanding the needs of every product and making thoughtful choices about materials, design, and manufacturing. Our focus is to keep improving how packaging solutions are designed and produced.
+              Designing circular corrugated packaging through smarter material selection, precision engineering, and zero-waste manufacturing.
             </p>
 
             {/* 3 Core Focus Pillars */}

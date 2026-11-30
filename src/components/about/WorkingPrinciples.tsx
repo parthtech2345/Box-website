@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import Image from "next/image";
 import {
   Settings,
@@ -12,10 +13,10 @@ import { WORKING_PRINCIPLES } from "./principlesData";
 
 export default function WorkingPrinciples({ data }: { data?: any }) {
   const badge = data?.badge || "HOW WE WORK";
-  const title = data?.title || "The Principles Behind Every Box We Create.";
+  const title = data?.title || "Our Working Principles";
   const subtitle =
     data?.subtitle ||
-    "Our approach brings together thoughtful manufacturing, customer-focused solutions and a consistent commitment to quality.";
+    "Thoughtful manufacturing, client-focused solutions, and certified quality standards.";
   const pillars =
     data?.pillars && data.pillars.length > 0
       ? data.pillars
@@ -52,25 +53,20 @@ export default function WorkingPrinciples({ data }: { data?: any }) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 sm:pb-8 mb-12 sm:mb-16 border-b border-[#E4DED3]">
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight">
-              {title.includes("Every") ? (
-                <>
-                  {title.split("Every")[0]}{" "}
-                  <span className="text-[#A65D32]">
-                    Every{title.split("Every").slice(1).join("Every")}
-                  </span>
-                </>
-              ) : (
-                title
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={title || "Our Working Principles"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

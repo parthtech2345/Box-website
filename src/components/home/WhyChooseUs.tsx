@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import Card3DTilt from "@/components/ui/Card3DTilt";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -81,9 +82,9 @@ export default function WhyChooseUs({ data }: { data?: any } = {}) {
   const cardsRef = useRef<HTMLDivElement>(null);
 
   const featuresList = data?.features && data.features.length > 0 ? data.features : FEATURES;
-  const badgeText = data?.badge || "WHY CHOOSE US";
-  const titleText = data?.title || "Packaging Excellence Built on Trust";
-  const subtitleText = data?.subtitle || data?.description || "We combine thoughtful design, quality materials and manufacturing precision to deliver dependable corrugated packaging solutions for diverse business requirements.";
+  const badgeText = data?.badge || "WHY WORK WITH US";
+  const titleText = data?.title || "Built for Dependable Protection";
+  const subtitleText = data?.subtitle || data?.description || "Precision manufacturing and certified quality standards in every box.";
 
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current) return;
@@ -156,9 +157,11 @@ export default function WhyChooseUs({ data }: { data?: any } = {}) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Built for Dependable Protection"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

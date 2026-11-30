@@ -4,14 +4,15 @@ import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, MessageSquare, ShieldCheck, Sparkles, PhoneCall } from "lucide-react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export default function CTA({ data }: { data?: any } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
-  const badgeText = data?.badge || "READY TO GET STARTED?";
-  const titleText = data?.title || "Let's Build the Right Box For Your Business";
-  const subtitleText = data?.subtitle || data?.description || "Get in touch with our team for standard boxes, custom dimensions, printed packaging, or ongoing commercial supply.";
+  const badgeText = data?.badge || "READY TO GET STARTED";
+  const titleText = data?.title || "Let's Build Your Ideal Box";
+  const subtitleText = data?.subtitle || data?.description || "Connect with our packaging specialists for custom samples and volume quotes.";
   const primaryButtonText = data?.primaryButtonText || "Request a Quote";
   const primaryButtonLink = data?.primaryButtonLink || "/contact";
   const secondaryButtonText = data?.secondaryButtonText || "+91 98765 43210";
@@ -86,9 +87,13 @@ export default function CTA({ data }: { data?: any } = {}) {
             </div>
 
             {/* Main Heading */}
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight mb-5">
-              {titleText}
-            </h2>
+            <div className="mb-5">
+              <AnimatedWaveHeading
+                as="h2"
+                text={titleText || "Let's Build Your Ideal Box"}
+                className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight"
+              />
+            </div>
 
             {/* Supporting Description */}
             <p className="text-base sm:text-lg text-[#62574D] font-normal leading-relaxed mb-8 max-w-2xl">

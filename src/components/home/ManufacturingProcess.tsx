@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface Stage {
   id: string;
@@ -139,10 +140,10 @@ export default function ManufacturingProcess({ data }: { data?: any }) {
   const [activeStage, setActiveStage] = useState<number>(0);
 
   const badgeText = data?.badge || "OUR MANUFACTURING PROCESS";
-  const titleText = data?.title || "From Raw Material to Ready-to-Ship Packaging.";
+  const titleText = data?.title || "Precision in Every Stage";
   const subtitleText =
     data?.subtitle ||
-    "Every corrugated box goes through a carefully coordinated manufacturing process. From selecting quality raw materials to final inspection, each stage focuses on strength, precision and consistency.";
+    "Carefully coordinated manufacturing ensuring structural accuracy and consistent quality.";
 
   const stages: Stage[] =
     data?.stages && data.stages.length > 0
@@ -260,16 +261,11 @@ export default function ManufacturingProcess({ data }: { data?: any }) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText.includes("Ready-to-Ship Packaging") ? (
-                <>
-                  From Raw Material to <br className="hidden sm:inline" />
-                  <span className="text-[#A65D32]">Ready-to-Ship Packaging.</span>
-                </>
-              ) : (
-                titleText
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Precision in Every Stage"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

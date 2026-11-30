@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Layers, Scissors, Recycle } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import { SustainabilityIntroData, DEFAULT_SUSTAINABILITY_DATA } from "@/data/sustainabilityData";
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -24,8 +25,13 @@ export default function SustainabilityIntro({ data }: SustainabilityIntroProps =
 
   const fallback = DEFAULT_SUSTAINABILITY_DATA.intro!;
   const badge = data?.badge || fallback.badge;
-  const title = data?.title || fallback.title;
-  const highlightText = data?.highlightText || fallback.highlightText;
+  const rawTitle = data?.title || fallback.title || "Why Sustainability Matters";
+  const highlightText = data?.highlightText || fallback.highlightText || "";
+  let displayTitle = rawTitle.trim();
+  if (highlightText && displayTitle.toLowerCase().endsWith(highlightText.toLowerCase())) {
+    displayTitle = displayTitle.slice(0, -highlightText.length).trim();
+  }
+  const headingText = highlightText ? `${displayTitle} ${highlightText}`.replace(/\s+/g, " ").trim() : displayTitle;
   const paragraphs = (data?.paragraphs && data.paragraphs.length > 0 ? data.paragraphs : fallback.paragraphs) || [];
   const image = data?.image || fallback.image || "/Sustanablity/intro-sustainable-packaging.png";
   const imageAlt = data?.imageAlt || fallback.imageAlt || "Natural kraft corrugated cardboard packaging arrangement";
@@ -84,17 +90,20 @@ export default function SustainabilityIntro({ data }: SustainabilityIntroProps =
           {/* Left Column: Heading, Narrative & 3 Highlights */}
           <div ref={leftColRef} className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                  {badge}
-                </span>
+              <div className="block mb-3.5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                    {badge}
+                  </span>
+                </div>
               </div>
 
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight">
-                {title} <br />
-                {highlightText && <span className="text-[#A65D32]">{highlightText}</span>}
-              </h2>
+              <AnimatedWaveHeading
+                as="h2"
+                text={headingText}
+                className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+              />
             </div>
 
             <div className="space-y-3.5 text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">

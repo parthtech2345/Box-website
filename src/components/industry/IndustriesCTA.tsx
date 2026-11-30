@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Phone, Sparkles, MessageSquare } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface IndustriesCTAProps {
   data?: {
@@ -64,22 +65,21 @@ export default function IndustriesCTA({ data }: IndustriesCTAProps) {
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
             {/* Left Content */}
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 text-[#A65D32] text-[11px] font-bold uppercase tracking-wider mb-3">
-                <Sparkles className="w-3 h-3 text-[#A65D32]" />
-                <span>{data?.badge || "Industry Technical Consultation"}</span>
+              <div className="block mb-3.5">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 text-[#A65D32] text-[11px] font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3 text-[#A65D32]" />
+                  <span>{data?.badge || "INDUSTRY CONSULTATION"}</span>
+                </div>
               </div>
 
-              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] leading-tight mb-2.5">
-                {data?.title || (
-                  <>
-                    Looking for the Right Packaging{" "}
-                    <span className="text-[#A65D32]">for Your Industry?</span>
-                  </>
-                )}
-              </h2>
+              <AnimatedWaveHeading
+                as="h2"
+                text={data?.title || "Consult Our Packaging Engineers"}
+                className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] leading-tight mb-2.5 block"
+              />
 
               <p className="text-xs sm:text-sm text-[#62574D] leading-relaxed">
-                {data?.subtitle || "Tell us about your business and packaging requirements. Our engineers will recommend optimal flute profiles, bursting strength, and cost-effective bulk configurations."}
+                {data?.subtitle || "Get expert flute recommendations and volume quotes tailored to your industry."}
               </p>
             </div>
 

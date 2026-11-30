@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Plus, Minus, ArrowRight, HelpCircle, MessageSquare } from "lucide-react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface FAQItem {
   id: string;
@@ -52,9 +53,9 @@ const FAQS: FAQItem[] = [
 
 export default function FAQ({ data }: { data?: any } = {}) {
   const faqsList: FAQItem[] = data?.faqs && data.faqs.length > 0 ? data.faqs : FAQS;
-  const badgeText = data?.badge || "PACKAGING KNOWLEDGE & ASSISTANCE";
+  const badgeText = data?.badge || "KNOWLEDGE BASE";
   const titleText = data?.title || "Frequently Asked Questions";
-  const subtitleText = data?.subtitle || data?.description || "Clear, practical answers about board specifications, ply constructions, customized sizing, and box engineering.";
+  const subtitleText = data?.subtitle || data?.description || "Clear, practical answers about board strength, fluting, and custom orders.";
 
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
@@ -82,9 +83,11 @@ export default function FAQ({ data }: { data?: any } = {}) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Frequently Asked Questions"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

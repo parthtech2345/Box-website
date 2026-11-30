@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface IndustryCard {
   id: string;
@@ -131,10 +132,10 @@ export default function IndustriesWeServe({ data }: { data?: any }) {
   const [isVisible, setIsVisible] = useState(true);
 
   const badgeText = data?.badge || "INDUSTRIES WE SERVE";
-  const titleText = data?.title || "Packaging Solutions Across Every Industry";
+  const titleText = data?.title || "Solutions for Every Industry";
   const subtitleText =
     data?.subtitle ||
-    "From automotive components to everyday consumer products, our corrugated packaging solutions support diverse industries with reliable protection, practical design and dependable quality.";
+    "Purpose-built corrugated protection supporting diverse commercial sectors.";
 
   const industries: IndustryCard[] =
     data?.industries && data.industries.length > 0
@@ -193,16 +194,11 @@ export default function IndustriesWeServe({ data }: { data?: any }) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText.includes("Across Every Industry") ? (
-                <>
-                  Packaging Solutions <br className="hidden sm:inline" />
-                  <span className="text-[#A65D32]">Across Every Industry</span>
-                </>
-              ) : (
-                titleText
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Solutions for Every Industry"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

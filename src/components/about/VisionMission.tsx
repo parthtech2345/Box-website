@@ -5,6 +5,7 @@ import { VISION_MISSION_DATA } from "./visionMissionData";
 import { Compass, Sparkles, Check } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export default function VisionMission({ data }: { data?: any }) {
   const eyebrow = data?.eyebrow || data?.badge || VISION_MISSION_DATA.eyebrow;
@@ -125,17 +126,20 @@ export default function VisionMission({ data }: { data?: any }) {
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {eyebrow}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {eyebrow}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight">
-              {mainHeading.split(".")[0]}.{" "}
-              <span className="text-[#A65D32]">{mainHeading.split(".")[1] || ""}</span>
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={mainHeading || "From Vision to Reality"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

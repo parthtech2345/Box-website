@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Layers, ArrowUpRight } from "lucide-react";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface PackagingApplication {
   id: string;
@@ -56,11 +57,11 @@ export default function CaseStudies({ data }: { data?: any }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(true);
 
-  const badgeText = data?.badge || "OUR WORK & APPLICATIONS";
-  const titleText = data?.title || "Packaging Solutions in Action";
+  const badgeText = data?.badge || "PACKAGING IN ACTION";
+  const titleText = data?.title || "Proven Real-World Applications";
   const subtitleText =
     data?.subtitle ||
-    "Discover how corrugated packaging solutions serve different industries and business requirements, combining practical design, dependable protection and manufacturing precision.";
+    "Practical packaging applications proven across demanding supply chains.";
 
   const applications: PackagingApplication[] =
     data?.applications && data.applications.length > 0
@@ -124,16 +125,11 @@ export default function CaseStudies({ data }: { data?: any }) {
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText.includes("in Action") ? (
-                <>
-                  Packaging Solutions <br className="hidden sm:inline" />
-                  <span className="text-[#A65D32]">in Action</span>
-                </>
-              ) : (
-                titleText
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Proven Real-World Applications"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column */}

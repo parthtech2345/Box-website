@@ -113,3 +113,31 @@ h6,
 .pause-hover:hover {
   animation-play-state: paused;
 }
+
+/* RND-style Letter Wave Animation */
+@keyframes textWave {
+  0% {
+    transform: translateY(0);
+    color: inherit;
+    text-shadow: none;
+  }
+  28% {
+    color: #E97835;
+    transform: translateY(-8px);
+    text-shadow: 0 4px 14px rgba(233, 120, 53, 0.4);
+  }
+  52% {
+    transform: translateY(2px);
+  }
+  76%, 100% {
+    color: inherit;
+    transform: translateY(0);
+    text-shadow: none;
+  }
+}
+
+.animate-text-wave {
+  display: inline-block;
+  will-change: transform, color;
+  animation: textWave 1.1s cubic-bezier(0.25, 1, 0.5, 1) both;
+}

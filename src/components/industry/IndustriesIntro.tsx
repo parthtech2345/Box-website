@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ShieldCheck, Truck, Sparkles, Layers } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 interface IndustriesIntroProps {
   data?: {
@@ -23,10 +24,10 @@ export default function IndustriesIntro({ data }: IndustriesIntroProps = {}) {
   const rightRef = useRef<HTMLDivElement | null>(null);
 
   const badge = data?.badge || "SECTOR SPECIALIZATION";
-  const title = data?.title || "Engineered Packaging for Demanding Supply Chains";
+  const title = data?.title || "Engineered Sector Protection";
   const description1 =
     data?.description1 ||
-    "From high-speed automated bottling lines to heavy-duty automotive engine transport, standard off-the-shelf corrugated boxes fail under specialized industrial stresses.";
+    "Bespoke corrugated compositions calibrated around your product's exact weight, transit duration, and climate.";
   const description2 =
     data?.description2 ||
     "At Aavrit Packaging, we formulate bespoke corrugated compositions, calibrated flute geometries, and sector-compliant surface barrier liners engineered around your product's exact weight, transit duration, and storage climate.";
@@ -96,16 +97,20 @@ export default function IndustriesIntro({ data }: IndustriesIntroProps = {}) {
           {/* Left Column: Technical Narrative & Key Points */}
           <div ref={leftRef} className="lg:col-span-7 space-y-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                  {badge}
-                </span>
+              <div className="block mb-3.5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                    {badge}
+                  </span>
+                </div>
               </div>
 
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight">
-                {title}
-              </h2>
+              <AnimatedWaveHeading
+                as="h2"
+                text={title || "Engineered Sector Protection"}
+                className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+              />
             </div>
 
             <div className="space-y-4 text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">

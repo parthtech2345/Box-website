@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Card3DTilt from "@/components/ui/Card3DTilt";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -60,9 +61,9 @@ export default function ProductCategories({ data }: { data?: any } = {}) {
   const cardsRef = useRef<HTMLDivElement | null>(null);
 
   const categories: ProductCategory[] = data?.categories && data.categories.length > 0 ? data.categories : CATEGORIES;
-  const badgeText = data?.badge || "OUR PACKAGING SOLUTIONS";
-  const titleText = data?.title || "Explore Our Product Categories";
-  const subtitleText = data?.subtitle || data?.description || "Discover our comprehensive range of corrugated packaging solutions, engineered with precision to meet diverse industrial, commercial, and shipping requirements.";
+  const badgeText = data?.badge || "OUR PRODUCT RANGE";
+  const titleText = data?.title || "Comprehensive Packaging Categories";
+  const subtitleText = data?.subtitle || data?.description || "Engineered box solutions designed for industrial, retail, and commercial needs.";
 
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current) return;
@@ -129,16 +130,20 @@ export default function ProductCategories({ data }: { data?: any } = {}) {
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badgeText}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badgeText}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
-              {titleText}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={titleText || "Comprehensive Packaging Categories"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}

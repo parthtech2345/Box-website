@@ -14,6 +14,7 @@ import {
 } from "./teamData";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
 
 export default function LeadershipTeam({ data }: { data?: any }) {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -22,10 +23,10 @@ export default function LeadershipTeam({ data }: { data?: any }) {
   const teamGridRef = useRef<HTMLDivElement | null>(null);
 
   const badge = data?.badge || "LEADERSHIP & MANAGEMENT";
-  const title = data?.title || "Guided by Experience. Driven by Purpose.";
+  const title = data?.title || "Leadership & Vision";
   const subtitle =
     data?.subtitle ||
-    "Behind every successful business is a clear vision and a commitment to doing things better. Meet the founders and operations leaders guiding Aavrit Packaging.";
+    "Experienced founders and operations leaders guiding our manufacturing journey.";
   const ownerProfile = data?.ownerProfile || OWNER_PROFILE;
   const managementTeam =
     data?.managementTeam && data.managementTeam.length > 0
@@ -122,25 +123,20 @@ export default function LeadershipTeam({ data }: { data?: any }) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 sm:pb-8 mb-10 sm:mb-14 border-b border-[#E4DED3]">
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                {badge}
-              </span>
+            <div className="block mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+                  {badge}
+                </span>
+              </div>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight">
-              {title.includes(".") ? (
-                <>
-                  {title.split(".")[0]}.{" "}
-                  <span className="text-[#A65D32]">
-                    {title.split(".").slice(1).join(".").trim()}
-                  </span>
-                </>
-              ) : (
-                title
-              )}
-            </h2>
+            <AnimatedWaveHeading
+              as="h2"
+              text={title || "Leadership & Vision"}
+              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+            />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
