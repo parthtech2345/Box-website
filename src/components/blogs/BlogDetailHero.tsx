@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import BannerEmployeeMascot from "@/components/common/BannerEmployeeMascot";
 import { BlogDetailBannerData } from "@/lib/blogData";
 
 export default function BlogDetailHero({ data }: { data?: BlogDetailBannerData }) {
@@ -54,9 +55,9 @@ export default function BlogDetailHero({ data }: { data?: BlogDetailBannerData }
         <div className="absolute inset-0 bg-gradient-to-r from-[#202A2E]/85 via-[#202A2E]/55 to-transparent w-full sm:w-1/2" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
 
-        {/* Banner Content: Clean Small Heading & Breadcrumbs Only */}
-        <div className="absolute inset-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        {/* Banner Content: Upper Heading & Breadcrumbs + Lower Employee Mascot */}
+        <div className="absolute inset-0 flex flex-col justify-between py-6 sm:py-8 pointer-events-none">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-auto">
             <div ref={contentRef} className="max-w-lg">
               <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight mb-2 drop-shadow-md">
                 {title}
@@ -87,6 +88,16 @@ export default function BlogDetailHero({ data }: { data?: BlogDetailBannerData }
               </nav>
             </div>
           </div>
+
+          <BannerEmployeeMascot
+            characterImage="/blog/character_blog_author.png"
+            characterAlt="Packaging Technical Author - AAVRIT PACKAGING"
+            dialogueIcon="📚"
+            dialogueTitle="Packaging Insights & Trends!"
+            dialogueSubtext="Technical guides, GSM calculations & industry knowledge"
+            characterWidthClass="w-[115px] sm:w-[140px] lg:w-[160px]"
+            shadowWidthClass="w-22 sm:w-26 lg:w-30"
+          />
         </div>
       </div>
     </section>

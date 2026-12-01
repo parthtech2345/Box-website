@@ -42,7 +42,7 @@ export default function BlogTableOfContents({
   };
 
   return (
-    <aside className="w-full">
+    <aside className="w-full lg:sticky lg:top-28 lg:self-start">
       {/* Mobile Collapsible TOC */}
       <div className="lg:hidden mb-8 bg-white rounded-2xl border border-[#E4DED3] p-4 shadow-xs">
         <button

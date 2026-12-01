@@ -31,18 +31,18 @@ export default function BlogCard({ blog }: BlogCardProps) {
         {/* Content Body */}
         <div className="p-5 sm:p-6 space-y-3">
           {/* Metadata */}
-          <div className="flex items-center gap-3 text-[11px] text-[#62574D]">
-            <span className="flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-[#A65D32]" />
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#62574D]">
+            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+              <Calendar className="w-3 h-3 text-[#A65D32] shrink-0" />
               {blog.publishedDate}
             </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <Clock className="w-3 h-3 text-[#A65D32]" />
+            <span className="text-[#D1B48C]">•</span>
+            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+              <Clock className="w-3 h-3 text-[#A65D32] shrink-0" />
               {blog.readTime}
             </span>
-            <span>•</span>
-            <span className="font-semibold text-[#A65D32]">{blog.category}</span>
+            <span className="text-[#D1B48C]">•</span>
+            <span className="font-semibold text-[#A65D32] whitespace-nowrap">{blog.category}</span>
           </div>
 
           {/* Title / Heading */}
