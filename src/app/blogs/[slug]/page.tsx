@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -76,6 +77,7 @@ export async function generateMetadata({
 // Internal async content component reading URL params behind a Suspense boundary
 // This adheres to Next.js Cache Components / Partial Prefetching requirements
 async function BlogDetailContent({ params }: PageProps) {
+  await connection();
   const { slug } = await params;
   const [blog, detailBanner] = await Promise.all([
     getBlogBySlug(slug),
