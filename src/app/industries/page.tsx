@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import { Metadata } from "next";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import IndustriesHero from "@/components/industry/IndustriesHero";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 async function IndustriesPageContent() {
+  await connection();
   const [banner, landing, industries] = await Promise.all([
     getIndustriesBanner(),
     getIndustriesLanding(),
