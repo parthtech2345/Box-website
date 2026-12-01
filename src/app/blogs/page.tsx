@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -16,6 +17,7 @@ import {
 } from "@/lib/blogData";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await connection();
   const seo = await getBlogsSEO();
 
   const title =
@@ -52,6 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function BlogsPageContent() {
+  await connection();
   const [blogs, featuredBlog, bannerData, listingCtaData, seo] =
     await Promise.all([
       getAllBlogs(),
