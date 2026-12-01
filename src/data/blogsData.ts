@@ -443,7 +443,7 @@ export const BLOGS_DATA: BlogPost[] = [
     category: "Materials & Manufacturing",
     excerpt:
       "Understand important paper and packaging terms such as GSM, BF, and bursting strength, and learn what they indicate when evaluating packaging materials.",
-    coverImage: "/machinery/gallery-testing.png",
+    coverImage: "/blog/Modern Packaging Workspace Scene.png",
     author: "Quality & Testing Lab",
     publishedDate: "November 05, 2026",
     readTime: "9 min read",
