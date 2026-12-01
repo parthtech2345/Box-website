@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MachineryHero from "@/components/machinery/MachineryHero";
@@ -18,6 +19,7 @@ import {
 } from "@/lib/machineryData";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await connection();
   const seo = await getMachinerySEO();
 
   const title =
@@ -43,6 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function MachineryPageContent() {
+  await connection();
   const [banner, intro, gridHeader, machines, whyMatters, cta] = await Promise.all([
     getMachineryBanner(),
     getMachineryIntro(),
