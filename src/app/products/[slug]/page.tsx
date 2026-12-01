@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -44,6 +45,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  await connection();
   const { slug } = await params;
   const product = (await getProductBySlug(slug)) || ALL_PRODUCTS.find((p) => p.slug === slug);
 
@@ -90,6 +92,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 async function ProductDetailContent({ params }: ProductPageProps) {
+  await connection();
   const { slug } = await params;
   const [allProducts, banner] = await Promise.all([
     getAllProducts(),

@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import { Metadata } from "next";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -25,6 +26,7 @@ import {
 } from "@/lib/sustainabilityData";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await connection();
   const seo = await getSustainabilitySEO();
 
   const title = seo?.metaTitle || "Sustainable Corrugated Packaging | AAVRIT PACKAGING";
@@ -61,6 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function SustainabilityContent() {
+  await connection();
   const [
     banner,
     intro,

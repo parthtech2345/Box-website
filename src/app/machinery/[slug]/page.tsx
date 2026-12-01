@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -34,6 +35,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: MachineryDetailPageProps): Promise<Metadata> {
+  await connection();
   const { slug } = await params;
   const machine = await getMachineBySlug(slug);
 
@@ -68,6 +70,7 @@ export async function generateMetadata({
 async function MachineryDetailContent({
   params,
 }: MachineryDetailPageProps) {
+  await connection();
   const { slug } = await params;
   const [machine, banner, cta] = await Promise.all([
     getMachineBySlug(slug),

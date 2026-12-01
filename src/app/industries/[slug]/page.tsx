@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { INDUSTRIES_DATA } from "@/data/industriesData";
@@ -27,6 +28,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  await connection();
   const { slug } = await params;
   const industry = await getIndustryBySlug(slug);
 
@@ -62,6 +64,7 @@ async function IndustryContent({
 }: {
   paramsPromise: Promise<{ slug: string }>;
 }) {
+  await connection();
   const { slug } = await paramsPromise;
   const industry = await getIndustryBySlug(slug);
 
