@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getDb } from "@/lib/mongodb";
 
 export async function POST(request: NextRequest) {
   try {
@@ -92,12 +93,38 @@ export async function POST(request: NextRequest) {
       referenceFile: fileName || "None",
     });
 
+    const inquiryId = `INQ-${Date.now().toString().slice(-6)}`;
+
+    // Save inquiry to MongoDB
+    try {
+      const db = await getDb();
+      if (db) {
+        await db.collection("inquiries").insertOne({
+          inquiryId,
+          name,
+          company,
+          email,
+          phone,
+          inquiryType,
+          category,
+          boxType,
+          quantity,
+          message,
+          fileName: fileName || undefined,
+          status: "new",
+          createdAt: new Date().toISOString(),
+        });
+      }
+    } catch (dbErr) {
+      console.error("Failed to save inquiry to MongoDB:", dbErr);
+    }
+
     return NextResponse.json(
       {
         success: true,
         message:
           "Thank you! Your packaging inquiry has been received. Our technical team will review your specifications and contact you within 24 hours.",
-        inquiryId: `INQ-${Date.now().toString().slice(-6)}`,
+        inquiryId,
       },
       { status: 200 }
     );

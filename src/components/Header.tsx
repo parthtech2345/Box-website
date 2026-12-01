@@ -47,7 +47,7 @@ export default function Header() {
         className={`text-xs py-2 px-4 transition-colors duration-300 ${
           isTransparent
             ? "bg-black/40 backdrop-blur-xs text-[#F5F2EB]/90 border-b border-white/10"
-            : "bg-[#202A2E] text-[#F5F2EB] border-b border-[#202A2E]/20"
+            : "bg-[#000000] text-[#F5F2EB] border-b border-white/10"
         }`}
       >
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">

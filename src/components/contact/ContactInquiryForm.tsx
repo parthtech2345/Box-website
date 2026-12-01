@@ -681,7 +681,7 @@ export default function ContactInquiryForm({ data }: ContactInquiryFormProps = {
                   <div>
                     <div className="relative w-full aspect-[16/11] rounded-2xl overflow-hidden bg-[#FAF7F2] mb-4">
                       <Image
-                        src="/machinery/gallery-plant-overview.png"
+                        src="/about/growth-journey/journey-2018-automation.png"
                         alt="AAVRIT PACKAGING High-Speed Corrugation Facility"
                         fill
                         sizes="(max-width: 1024px) 100vw, 450px"

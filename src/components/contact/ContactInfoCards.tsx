@@ -137,7 +137,7 @@ export default function ContactInfoCards({ data }: ContactInfoCardsProps = {}) {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C989E] block mb-1">
                     {item.title}
                   </span>
-                  <h3 className="font-heading font-bold text-base sm:text-lg text-[#202A2E] group-hover:text-[#A65D32] transition-colors leading-snug mb-1">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#202A2E] group-hover:text-[#A65D32] transition-colors leading-snug mb-1 break-all">
                     {item.value}
                   </h3>
                   <p className="text-xs text-[#62574D] leading-relaxed">
