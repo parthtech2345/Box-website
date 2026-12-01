@@ -289,7 +289,7 @@ async function BlogDetailContent({ params }: PageProps) {
               </article>
 
               {/* Right Column: Sticky Table of Contents (4 cols on desktop) */}
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-4 lg:sticky lg:top-28">
                 <BlogTableOfContents sections={blog.sections} />
               </div>
             </div>

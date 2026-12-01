@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TermsHero from "@/components/terms/TermsHero";
-import TermsPolicyBar from "@/components/terms/TermsPolicyBar";
 import TermsInteractiveLayout from "@/components/terms/TermsInteractiveLayout";
 
 export const metadata: Metadata = {
@@ -39,8 +38,6 @@ export default function TermsAndConditionsPage() {
         {/* 2. Hero Section with Contact Workspace Banner & Entrance Animation */}
         <TermsHero />
 
-        {/* 3. Policy Information Bar with Metadata & Print Action */}
-        <TermsPolicyBar />
 
         {/* 4. Two-Column Terms Layout: Left Sticky TOC + Right Content */}
         <TermsInteractiveLayout />

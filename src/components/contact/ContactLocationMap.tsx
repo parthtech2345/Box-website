@@ -52,7 +52,7 @@ export default function ContactLocationMap({ data }: ContactLocationMapProps = {
 
   const embedUrl =
     data?.embedUrl ||
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117502.83605481745!2d72.50284759999999!3d22.998059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85c2e17e4e13%3A0xb304b4f5358045b!2sGIDC%20Phase%20II%2C%20Vatva%2C%20Ahmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin";
+    "https://maps.google.com/maps?q=GIDC+Phase+II,+Vatva,+Ahmedabad,+Gujarat+382445&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
   const highlights = data?.transitHighlights || [
     "Direct arterial connectivity to National Highway freight corridors.",

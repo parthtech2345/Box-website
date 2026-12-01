@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PrivacyHero from "@/components/privacy/PrivacyHero";
-import PrivacyPolicyBar from "@/components/privacy/PrivacyPolicyBar";
 import PrivacyContent from "@/components/privacy/PrivacyContent";
 
 export const metadata: Metadata = {
@@ -40,7 +39,6 @@ export default function PrivacyPolicyPage() {
         <PrivacyHero />
 
         {/* 3. Policy Information Bar with Metadata & Print Action */}
-        <PrivacyPolicyBar />
 
         {/* 4. Two-Column Privacy Layout: Left Sticky TOC + Right Content */}
         <PrivacyContent />
