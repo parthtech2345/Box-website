@@ -50,7 +50,7 @@ export default function BlogsListingCTA({ data }: { data?: BlogListingCTAData })
       className="w-full bg-[#FAF7F2] py-14 sm:py-14 border-t border-[#E4DED3] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="bg-[#202A2E] rounded-3xl p-8 sm:p-12 text-white border border-[#344247] shadow-xl relative overflow-hidden">
+        <div className="bg-[#000000] rounded-3xl p-8 sm:p-12 text-white border border-white/15 shadow-xl relative overflow-hidden">
           {/* Subtle Ambient Glows */}
           <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-[#A65D32]/25 blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-80 h-80 rounded-full bg-[#E97835]/20 blur-3xl pointer-events-none" />

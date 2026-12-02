@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -13,6 +14,7 @@ import {
 import { getAllContactSections, getContactSection } from "@/lib/contactData";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await connection();
   const seo = await getContactSection("seo");
 
   const title =
@@ -49,6 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function ContactPageContent() {
+  await connection();
   const sections = await getAllContactSections();
 
   const heroData = sections?.hero || sections?.banner;

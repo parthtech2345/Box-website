@@ -86,7 +86,7 @@ export default function IndustryBusinesses({ industryName, businesses }: Props) 
               </span>
             </div>
 
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight">
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-[32px] text-[#202A2E] leading-tight tracking-tight">
               Who Needs Packaging in <br className="hidden sm:inline" />
               <span className="text-[#A65D32]">This Industry?</span>
             </h2>
