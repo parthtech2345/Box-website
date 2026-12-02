@@ -51,8 +51,9 @@ export default function ContactLocationMap({ data }: ContactLocationMapProps = {
     "https://maps.google.com/?q=Plot+No.+42,+Phase+II+GIDC+Industrial+Estate,+Gujarat+382445,+India";
 
   const embedUrl =
-    data?.embedUrl ||
-    "https://maps.google.com/maps?q=GIDC+Phase+II,+Vatva,+Ahmedabad,+Gujarat+382445&t=&z=15&ie=UTF8&iwloc=&output=embed";
+    data?.embedUrl && !data.embedUrl.includes("pb=!1m18")
+      ? data.embedUrl
+      : "https://maps.google.com/maps?q=22.9576,72.6414&z=15&output=embed";
 
   const highlights = data?.transitHighlights || [
     "Direct arterial connectivity to National Highway freight corridors.",
