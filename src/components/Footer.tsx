@@ -15,14 +15,39 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Column (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="relative h-10 w-48">
-              <Image
-                src="/images/aavrit_logo_dark_bg.svg"
-                alt="AAVRIT PACKAGING Logo"
-                fill
-                className="object-contain object-left"
-              />
-            </div>
+            <Link href="/" className="inline-flex items-center gap-3 group">
+              <svg
+                viewBox="0 0 44 44"
+                className="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <polygon
+                  points="22,3 39,12.5 39,31.5 22,41 5,31.5 5,12.5"
+                  fill="#202A2E"
+                  stroke="#344247"
+                  strokeWidth="1.5"
+                />
+                <polygon
+                  points="22,3 39,12.5 22,22 5,12.5"
+                  fill="#E97835"
+                  fillOpacity="0.18"
+                />
+                <path
+                  d="M22 11L13.5 32H18L19.8 27H24.2L26 32H30.5L22 11ZM20.8 23.5L22 19.5L23.2 23.5H20.8Z"
+                  fill="#E97835"
+                />
+              </svg>
+              <div className="flex flex-col leading-none">
+                <span className="font-heading font-extrabold text-xl tracking-tight text-white">
+                  AAVRIT
+                </span>
+                <span className="text-[10px] font-bold tracking-[0.28em] uppercase mt-0.5 text-[#D1B48C]">
+                  PACKAGING
+                </span>
+              </div>
+            </Link>
             <p className="text-sm text-[#8C989E] leading-relaxed max-w-sm">
               Manufacturers of heavy-duty industrial cartons, 3-ply, 5-ply, 7-ply corrugated boxes,
               custom printed master packaging, and precision die-cut shipping solutions.

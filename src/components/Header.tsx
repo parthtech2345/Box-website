@@ -96,19 +96,49 @@ export default function Header() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Official AAVRIT PACKAGING Logo */}
-          <Link href="/" className="flex items-center group shrink-0">
-            <div className="relative h-10 sm:h-11 w-44 sm:w-52">
-              <Image
-                src={
-                  isTransparent
-                    ? "/images/aavrit_logo_dark_bg.svg"
-                    : "/images/aavrit_logo_light_bg.svg"
-                }
-                alt="AAVRIT PACKAGING Logo"
-                fill
-                priority
-                className="object-contain object-left"
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
+            <svg
+              viewBox="0 0 44 44"
+              className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              {/* Isometric 3D Box */}
+              <polygon
+                points="22,3 39,12.5 39,31.5 22,41 5,31.5 5,12.5"
+                fill={isTransparent ? "#FFFFFF" : "#202A2E"}
+                fillOpacity={isTransparent ? "0.12" : "1"}
+                stroke={isTransparent ? "#FFFFFF" : "#202A2E"}
+                strokeWidth="1.5"
               />
+              {/* Top Face Highlight */}
+              <polygon
+                points="22,3 39,12.5 22,22 5,12.5"
+                fill="#E97835"
+                fillOpacity="0.18"
+              />
+              {/* Crisp Stylized 'A' Monogram */}
+              <path
+                d="M22 11L13.5 32H18L19.8 27H24.2L26 32H30.5L22 11ZM20.8 23.5L22 19.5L23.2 23.5H20.8Z"
+                fill="#E97835"
+              />
+            </svg>
+            <div className="flex flex-col leading-none">
+              <span
+                className={`font-heading font-extrabold text-xl sm:text-2xl tracking-tight transition-colors ${
+                  isTransparent ? "text-white" : "text-[#202A2E]"
+                }`}
+              >
+                AAVRIT
+              </span>
+              <span
+                className={`text-[9px] sm:text-[10px] font-bold tracking-[0.28em] uppercase mt-0.5 ${
+                  isTransparent ? "text-[#D1B48C]" : "text-[#A65D32]"
+                }`}
+              >
+                PACKAGING
+              </span>
             </div>
           </Link>
 
