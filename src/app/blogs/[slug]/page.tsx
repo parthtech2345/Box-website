@@ -151,7 +151,7 @@ async function BlogDetailContent({ params }: PageProps) {
 
       <main className="flex-1 w-full">
         {/* 1. Blog Detail Hero (Clean banner with small heading and breadcrumbs) */}
-        <BlogDetailHero data={detailBanner} />
+        <BlogDetailHero data={detailBanner} blogTitle={blog.title} />
 
         {/* 2. Main Editorial Content Area */}
         <div className="w-full bg-[#FAF7F2] py-12 sm:py-14">

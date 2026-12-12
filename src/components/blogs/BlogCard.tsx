@@ -3,14 +3,23 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Eye } from "lucide-react";
 import { BlogPost } from "@/data/blogsData";
 
 interface BlogCardProps {
   blog: BlogPost;
 }
 
+function getDeterministicViews(key: string): number {
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return 3 + (hash % 8); // 3 to 10 inclusive
+}
+
 export default function BlogCard({ blog }: BlogCardProps) {
+  const views = (blog as any).views ?? getDeterministicViews(blog.id || blog.slug);
   return (
     <Link
       href={`/blogs/${blog.slug}`}
@@ -52,12 +61,22 @@ export default function BlogCard({ blog }: BlogCardProps) {
         </div>
       </div>
 
-      {/* View Details Action Button */}
-      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-[#FAF7F2] mt-auto">
+      {/* View Details Action Button + Views & Read Time */}
+      <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-[#FAF7F2] mt-auto flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF7F2] group-hover:bg-[#E97835] text-[#202A2E] group-hover:text-white border border-[#E4DED3] group-hover:border-[#E97835] text-xs font-bold uppercase tracking-wider transition-all duration-200">
           <span>View Details</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </span>
+        <div className="flex items-center gap-3 text-[11px] font-medium text-[#62574D]">
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <Eye className="w-3.5 h-3.5 text-[#A65D32] shrink-0" />
+            {views} views
+          </span>
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <Clock className="w-3.5 h-3.5 text-[#A65D32] shrink-0" />
+            {blog.readTime}
+          </span>
+        </div>
       </div>
     </Link>
   );

@@ -165,26 +165,26 @@ export default function WhyIndustriesChooseUs({ data }: WhyIndustriesChooseUsPro
           ref={headerRef}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-12 border-b border-[#E4DED3]"
         >
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="block mb-3.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
                 <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
-                  {data?.badge || "THE AAVRIT ADVANTAGE"}
+                  THE Aademo ADVANTAGE
                 </span>
               </div>
             </div>
 
             <AnimatedWaveHeading
               as="h2"
-              text={data?.title || "The Aavrit Advantage"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+              text="The Aademo Advantage"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight block"
             />
           </div>
 
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {data?.subtitle || "Precision corrugation engineering and rapid turnaround to eliminate transit damage."}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Precision corrugation engineering and rapid turnaround to eliminate transit damage.
             </p>
           </div>
         </div>

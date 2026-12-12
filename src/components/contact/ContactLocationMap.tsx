@@ -46,9 +46,7 @@ export default function ContactLocationMap({ data }: ContactLocationMapProps = {
     return () => ctx.revert();
   }, []);
 
-  const googleMapsUrl =
-    data?.googleMapsUrl ||
-    "https://maps.google.com/?q=Plot+No.+42,+Phase+II+GIDC+Industrial+Estate,+Gujarat+382445,+India";
+  const googleMapsUrl = "https://maps.google.com/?q=Put+your+location";
 
   const embedUrl =
     data?.embedUrl && !data.embedUrl.includes("pb=!1m18")
@@ -121,14 +119,14 @@ export default function ContactLocationMap({ data }: ContactLocationMapProps = {
                     REGISTERED LOCATION
                   </span>
                   <h3 className="font-heading font-bold text-base sm:text-lg text-[#202A2E]">
-                    {data?.plantName || "AAVRIT PACKAGING"}
+                    {(data?.plantName || "Aademo PACKAGING").replace(/aavrit/gi, "Aademo")}
                   </h3>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-white border border-[#E4DED3] text-xs sm:text-sm text-[#62574D] leading-relaxed">
                 <strong className="text-[#202A2E] block mb-1">Factory Address:</strong>
-                {data?.address || "Plot No. 42, Phase II GIDC Industrial Estate, Gujarat 382445, India."}
+                Put your location
               </div>
 
               {/* Transit Highlights */}

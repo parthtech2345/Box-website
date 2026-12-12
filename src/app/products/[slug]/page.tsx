@@ -235,7 +235,7 @@ async function ProductDetailContent({ params }: ProductPageProps) {
                 characterImage={banner.characterImage || "/Product/character_qc_inspector.png"}
                 characterAlt={banner.characterAlt || "Quality Control Specialist - AAVRIT PACKAGING"}
                 dialogueIcon={banner.dialogueIcon || "📦"}
-                dialogueTitle={banner.dialogueTitle || "Tested for Strength!"}
+                dialogueTitle={product.name}
                 dialogueSubtext={banner.dialogueSubtext || "Rigorous edge crush & burst testing certified"}
                 characterWidthClass="w-[110px] sm:w-[130px] lg:w-[150px]"
                 shadowWidthClass="w-20 sm:w-24 lg:w-28"

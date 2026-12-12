@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
@@ -182,7 +182,7 @@ export default function CustomBoxTypes({ data }: CustomBoxTypesProps = {}) {
           ref={headerRef}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-[#E4DED3]"
         >
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="block mb-3.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
@@ -194,14 +194,14 @@ export default function CustomBoxTypes({ data }: CustomBoxTypesProps = {}) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={title || "Custom Box Architectures"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+              text="Custom Box Architectures"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight block"
             />
           </div>
 
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitle}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Tailored box styles engineered for protection, stacking, and display.
             </p>
           </div>
         </div>
@@ -275,7 +275,7 @@ export default function CustomBoxTypes({ data }: CustomBoxTypesProps = {}) {
 
                 <div className="mt-5 pt-3">
                   <Link
-                    href="#configurator"
+                    href="#custom-calculator"
                     className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#A65D32] text-[#202A2E] hover:text-white text-xs font-bold transition-all border border-[#E4DED3] hover:border-transparent group-hover:shadow-xs cursor-pointer"
                   >
                     <span>{item.buttonText || "Configure This Box"}</span>

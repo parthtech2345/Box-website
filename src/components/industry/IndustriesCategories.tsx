@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useRef, useEffect } from "react";
 import Image from "next/image";
@@ -77,7 +77,7 @@ export default function IndustriesCategories({ industries }: IndustriesCategorie
           ref={headerRef}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-12 border-b border-[#E4DED3]"
         >
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="block mb-3.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
@@ -90,12 +90,12 @@ export default function IndustriesCategories({ industries }: IndustriesCategorie
             <AnimatedWaveHeading
               as="h2"
               text="Core Industry Sectors"
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight block"
             />
           </div>
 
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
               Custom-tailored fluting, dielines, and load endurance for every sector.
             </p>
           </div>

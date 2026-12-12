@@ -9,7 +9,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BannerEmployeeMascot from "@/components/common/BannerEmployeeMascot";
 import { BlogDetailBannerData } from "@/lib/blogData";
 
-export default function BlogDetailHero({ data }: { data?: BlogDetailBannerData }) {
+export default function BlogDetailHero({
+  data,
+  blogTitle,
+}: {
+  data?: BlogDetailBannerData;
+  blogTitle?: string;
+}) {
   const contentRef = useRef<HTMLDivElement | null>(null);
 
   const title = data?.title || "Blog Details";
@@ -93,8 +99,8 @@ export default function BlogDetailHero({ data }: { data?: BlogDetailBannerData }
             characterImage="/blog/character_blog_author.png"
             characterAlt="Packaging Technical Author - AAVRIT PACKAGING"
             dialogueIcon="📚"
-            dialogueTitle="Packaging Insights & Trends!"
-            dialogueSubtext="Technical guides, GSM calculations & industry knowledge"
+            dialogueTitle={blogTitle || "Packaging Insights & Trends!"}
+            dialogueSubtext=""
             characterWidthClass="w-[115px] sm:w-[140px] lg:w-[160px]"
             shadowWidthClass="w-22 sm:w-26 lg:w-30"
           />

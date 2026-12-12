@@ -1,12 +1,13 @@
 import React, { Suspense } from "react";
 import { Metadata } from "next";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CustomHero from "@/components/Custompackaging/CustomHero";
 import CustomBoxTypes from "@/components/Custompackaging/CustomBoxTypes";
 import CustomCapabilities from "@/components/Custompackaging/CustomCapabilities";
 import CustomProcess from "@/components/Custompackaging/CustomProcess";
-import CustomConfigurator from "@/components/Custompackaging/CustomConfigurator";
+import CustomFAQ from "@/components/Custompackaging/CustomFAQ";
 import { getAllCustomPackagingSections } from "@/lib/customPackagingData";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 async function CustomPackagingContent() {
+  await connection();
   const sections = await getAllCustomPackagingSections();
 
   return (
@@ -24,7 +26,7 @@ async function CustomPackagingContent() {
       <CustomBoxTypes data={sections?.["box-types"]} />
       <CustomCapabilities data={sections?.capabilities} />
       <CustomProcess data={sections?.process} />
-      <CustomConfigurator data={sections?.configurator} />
+      <CustomFAQ />
     </>
   );
 }

@@ -3,14 +3,23 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { Calendar, Clock, ArrowRight, Eye } from "lucide-react";
 import { BlogPost } from "@/data/blogsData";
 
 interface FeaturedBlogCardProps {
   blog: BlogPost;
 }
 
+function getDeterministicViews(key: string): number {
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return 3 + (hash % 8);
+}
+
 export default function FeaturedBlogCard({ blog }: FeaturedBlogCardProps) {
+  const views = (blog as any).views ?? getDeterministicViews(blog.id || blog.slug);
   return (
     <Link
       href={`/blogs/${blog.slug}`}
@@ -58,12 +67,22 @@ export default function FeaturedBlogCard({ blog }: FeaturedBlogCardProps) {
             </p>
           </div>
 
-          {/* Action Link: View Details Button */}
-          <div className="pt-2">
+          {/* Action Link: View Details Button + Views & Read Time */}
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
             <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E97835] group-hover:bg-[#d46927] text-white text-xs font-bold tracking-wider uppercase shadow-xs group-hover:shadow-md transition-all duration-200">
               <span>View Details</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </span>
+            <div className="flex items-center gap-3 text-xs font-medium text-[#62574D]">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <Eye className="w-3.5 h-3.5 text-[#A65D32] shrink-0" />
+                {views} views
+              </span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <Clock className="w-3.5 h-3.5 text-[#A65D32] shrink-0" />
+                {blog.readTime}
+              </span>
+            </div>
           </div>
         </div>
       </div>

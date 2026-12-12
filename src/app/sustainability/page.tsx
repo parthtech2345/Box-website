@@ -106,9 +106,6 @@ async function SustainabilityContent() {
 
       {/* 7. Sustainability FAQs */}
       <SustainabilityFAQs data={faqs} />
-
-      {/* 8. Call to Action */}
-      <SustainabilityCTA data={cta} />
     </>
   );
 }

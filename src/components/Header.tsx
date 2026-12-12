@@ -183,38 +183,51 @@ export default function Header() {
                 )}
               </Link>
 
-              {/* Clean 2-Column Text-Only Dropdown */}
+              {/* Attractive 2-Column Category Thumbnail Cards Dropdown */}
               <div
-                className={`absolute top-full -left-6 w-[440px] bg-white text-[#202A2E] rounded-2xl shadow-2xl border border-[#E4DED3] p-5 transition-all duration-200 origin-top z-50 ${
+                className={`absolute top-full -left-6 w-[520px] bg-white text-[#202A2E] rounded-2xl shadow-2xl border border-[#E4DED3] overflow-hidden transition-all duration-200 origin-top z-50 ${
                   productsOpen
                     ? "opacity-100 scale-100 visible"
                     : "opacity-0 scale-95 invisible pointer-events-none"
                 }`}
               >
-                {/* Eyebrow Label */}
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#A65D32] mb-3 px-1">
-                  Packaging Categories
-                </div>
+                <div className="h-1 w-full bg-gradient-to-r from-[#A65D32] via-[#E97835] to-[#D1B48C]" />
 
-                {/* 2 Columns of Clean Category Names */}
-                <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                  {MAIN_CATEGORIES.map((cat) => (
-                    <Link
-                      key={cat.id}
-                      href={`/products/category/${cat.id}`}
-                      onClick={() => setProductsOpen(false)}
-                      className="px-3 py-2 rounded-lg text-xs font-semibold text-[#202A2E] hover:text-[#A65D32] hover:bg-[#FAF7F2] transition-colors duration-150 block truncate normal-case tracking-normal"
-                    >
-                      {cat.title}
-                    </Link>
-                  ))}
+                <div className="p-4">
+                  {/* Eyebrow Label */}
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#A65D32] mb-3 px-1 text-center">
+                    Our Categories
+                  </div>
+
+                  {/* 2 Columns of Category Thumbnail Cards */}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {MAIN_CATEGORIES.map((cat) => (
+                      <Link
+                        key={cat.id}
+                        href={`/products/category/${cat.id}`}
+                        onClick={() => setProductsOpen(false)}
+                        className="group/cat flex items-center gap-3 p-2 rounded-xl bg-[#FAF7F2]/70 hover:bg-[#FAF7F2] border border-transparent hover:border-[#D1B48C] transition-all duration-200"
+                      >
+                        <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-white border border-[#E4DED3] shrink-0">
+                          <img
+                            src={cat.image}
+                            alt={cat.title}
+                            className="w-full h-full object-cover group-hover/cat:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <span className="text-xs font-bold text-[#202A2E] group-hover/cat:text-[#A65D32] transition-colors block truncate normal-case tracking-normal">
+                            {cat.title}
+                          </span>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#A65D32] opacity-0 -translate-x-1 group-hover/cat:opacity-100 group-hover/cat:translate-x-0 transition-all shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Bottom View All Link */}
-                <div className="pt-3 mt-3 border-t border-[#E4DED3]/70 flex items-center justify-between px-1">
-                  <span className="text-xs text-[#62574D] normal-case tracking-normal">
-                    Browse full product catalog
-                  </span>
+                <div className="py-3 bg-[#FAF7F2] border-t border-[#E4DED3]/70 flex items-center justify-center px-4">
                   <Link
                     href="/products"
                     onClick={() => setProductsOpen(false)}
@@ -253,19 +266,6 @@ export default function Header() {
               )}
             </Link>
 
-            {/* Contact Us Link */}
-            <Link
-              href="/contact"
-              className={`h-10 inline-flex items-center hover:text-[#E97835] transition-colors relative ${
-                pathname === "/contact" ? "text-[#E97835]" : ""
-              }`}
-            >
-              <span>Contact Us</span>
-              {pathname === "/contact" && (
-                <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#E97835] rounded-full" />
-              )}
-            </Link>
-
             {/* Blogs Link */}
             <Link
               href="/blogs"
@@ -275,6 +275,19 @@ export default function Header() {
             >
               <span>Blogs</span>
               {pathname.startsWith("/blogs") && (
+                <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#E97835] rounded-full" />
+              )}
+            </Link>
+
+            {/* Contact Us Link */}
+            <Link
+              href="/contact"
+              className={`h-10 inline-flex items-center hover:text-[#E97835] transition-colors relative ${
+                pathname === "/contact" ? "text-[#E97835]" : ""
+              }`}
+            >
+              <span>Contact Us</span>
+              {pathname === "/contact" && (
                 <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#E97835] rounded-full" />
               )}
             </Link>
