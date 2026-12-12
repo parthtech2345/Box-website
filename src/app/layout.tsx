@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -40,8 +41,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#F5F2EB] text-[#202A2E] font-sans selection:bg-[#E97835] selection:text-white">
-        <ScrollToTop />
-        <FloatingWhatsApp />
+        <Suspense fallback={null}>
+          <ScrollToTop />
+        </Suspense>
+        <Suspense fallback={null}>
+          <FloatingWhatsApp />
+        </Suspense>
         {children}
       </body>
     </html>

@@ -201,7 +201,7 @@ export default function Header() {
                   {MAIN_CATEGORIES.map((cat) => (
                     <Link
                       key={cat.id}
-                      href={`/products?category=${cat.id}`}
+                      href={`/products/category/${cat.id}`}
                       onClick={() => setProductsOpen(false)}
                       className="px-3 py-2 rounded-lg text-xs font-semibold text-[#202A2E] hover:text-[#A65D32] hover:bg-[#FAF7F2] transition-colors duration-150 block truncate normal-case tracking-normal"
                     >
@@ -354,7 +354,7 @@ export default function Header() {
                   {MAIN_CATEGORIES.map((cat) => (
                     <Link
                       key={cat.id}
-                      href={`/products?category=${cat.id}`}
+                      href={`/products/category/${cat.id}`}
                       onClick={() => setMobileMenuOpen(false)}
                       className="block py-1 text-xs text-[#62574D] hover:text-[#202A2E]"
                     >
