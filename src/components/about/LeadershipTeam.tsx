@@ -122,7 +122,7 @@ export default function LeadershipTeam({ data }: { data?: any }) {
         ========================================================================= */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 sm:pb-8 mb-10 sm:mb-14 border-b border-[#E4DED3]">
           {/* Left Column: Eyebrow + Main Big Headline */}
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="block mb-3.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
@@ -134,15 +134,15 @@ export default function LeadershipTeam({ data }: { data?: any }) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={title || "Leadership & Vision"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+              text="Leadership & Vision"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.15] tracking-tight block"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitle}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Experienced leadership driving quality, innovation, and client trust.
             </p>
           </div>
         </div>

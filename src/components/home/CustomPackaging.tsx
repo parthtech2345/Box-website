@@ -137,7 +137,7 @@ export default function CustomPackaging({ data }: { data?: any } = {}) {
 
         {/* Section Header: Matching ProductCategories & WhyChooseUs 2-Column Split */}
         <div
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 mb-12 sm:mb-16 border-b border-[#E4DED3]"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2 mb-4"
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
           <div className="max-w-xl">
@@ -152,15 +152,15 @@ export default function CustomPackaging({ data }: { data?: any } = {}) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={titleText || "Packaging Designed Around You"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+              text="Packaging Designed Around You"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitleText}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Custom sizes, board strength, and branding tailored to your product.
             </p>
           </div>
         </div>
@@ -172,10 +172,7 @@ export default function CustomPackaging({ data }: { data?: any } = {}) {
           <div
             className="lg:col-span-6 flex flex-col justify-between"
           >
-            <div className="mb-8">
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] mb-3">
-                {conceptTitleText}
-              </h3>
+            <div className="mb-5">
               <p className="text-sm sm:text-base text-[#62574D] leading-relaxed">
                 {conceptDescText}
               </p>
@@ -423,11 +420,6 @@ export default function CustomPackaging({ data }: { data?: any } = {}) {
 
         {/* 4 SUPPORTING CUSTOMIZATION FEATURE BLOCKS STRIP */}
         <div className="mb-14 sm:mb-16">
-          <div className="text-center mb-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#A65D32]">
-              PACKAGING CAPABILITIES
-            </span>
-          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {customizationFeatures.map((item: any, idx: number) => {

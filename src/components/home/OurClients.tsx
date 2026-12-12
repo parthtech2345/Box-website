@@ -42,9 +42,9 @@ export default function OurClients({ data }: { data?: any } = {}) {
           </div>
 
           {/* Right Column: Context Description */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitleText}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Supplying reliable corrugated packaging to leading brands across India.
             </p>
           </div>
         </div>

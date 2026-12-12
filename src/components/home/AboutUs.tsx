@@ -69,9 +69,9 @@ export default function AboutUs({ data }: { data?: any } = {}) {
       : data?.image && typeof data.image === "string" && data.image.trim() !== "" && !data.image.includes("packaging-facility.png")
       ? data.image
       : "/home/company img.png";
-  const badgeText = data?.badge || "ABOUT AAVRIT PACKAGING";
-  const titleText = data?.title || "Protection Begins With Better Packaging.";
-  const descriptionText = data?.description || "At AAVRIT Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence.";
+  const badgeText = (data?.badge || "ABOUT Aademo PACKAGING").replace(/aavrit/gi, "Aademo");
+  const titleText = (data?.title || "Protection Begins With Better Packaging.").replace(/aavrit/gi, "Aademo");
+  const descriptionText = (data?.description || "At Aademo Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence.").replace(/aavrit/gi, "Aademo");
   const secondParagraphText =
     data?.secondParagraph ||
     data?.paragraph2 ||
@@ -157,8 +157,8 @@ export default function AboutUs({ data }: { data?: any } = {}) {
           <div className="lg:col-span-6 relative w-full flex items-center justify-center">
             <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#D1B48C]/60 shadow-xl group bg-[#202A2E]/5">
               <Image
-                src={imageSrc}
-                alt="AAVRIT PACKAGING modern corrugated cardboard packaging manufacturing facility in India"
+                src="/images/about-facility.jpg"
+                alt="Aademo PACKAGING modern corrugated cardboard packaging manufacturing facility in India"
                 fill
                 priority={false}
                 className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"

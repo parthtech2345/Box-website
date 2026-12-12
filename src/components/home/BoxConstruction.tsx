@@ -413,21 +413,19 @@ export default function BoxConstruction({ data }: { data?: any }) {
         );
       }
 
-      // 3. 3-Ply / 5-Ply / 7-Ply Cards Stagger
+      // 3. 3-Ply / 5-Ply / 7-Ply Simple Fade-In
       if (plyCardsRef.current) {
-        const cards = plyCardsRef.current.children;
         gsap.fromTo(
-          cards,
-          { opacity: 0, y: 35 },
+          plyCardsRef.current,
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
             duration: 0.7,
-            stagger: 0.12,
             ease: "power2.out",
             scrollTrigger: {
               trigger: plyCardsRef.current,
-              start: "top 82%",
+              start: "top 85%",
               toggleActions: "play none none none",
             },
           }
@@ -458,7 +456,7 @@ export default function BoxConstruction({ data }: { data?: any }) {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 mb-10 sm:mb-14 border-b border-[#E4DED3]"
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
@@ -468,15 +466,15 @@ export default function BoxConstruction({ data }: { data?: any }) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={titleText || "Choosing the Right Ply"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+              text="Choosing the Right Ply"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitleText}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              3-ply, 5-ply, and 7-ply board grades engineered for every load.
             </p>
           </div>
         </div>
@@ -484,6 +482,7 @@ export default function BoxConstruction({ data }: { data?: any }) {
         {/* =========================================================================
             2. UNDERSTANDING CORRUGATED BOARD (3-LAYER CUTAWAY VISUAL)
         ========================================================================= */}
+        {false && (
         <div ref={cutawayRef} className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-8 lg:p-12 border border-[#E4DED3] shadow-sm mb-16 sm:mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left: Cutaway Photographic Visual with Precision Engineering Pointer Pins */}
@@ -683,86 +682,22 @@ export default function BoxConstruction({ data }: { data?: any }) {
             </div>
           </div>
         </div>
+        )}
 
         {/* =========================================================================
             3. EXPLORE PLY OPTIONS (3 PLY, 5 PLY, 7 PLY)
         ========================================================================= */}
         <div className="mb-16 sm:mb-20">
-          <div className="mb-8 pb-4 border-b border-[#E4DED3]">
-            <h3 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#202A2E] leading-tight">
-              Explore Corrugated <span className="text-[#A65D32]">Ply Options</span>
-            </h3>
-          </div>
 
-          {/* Ply Cards - Horizontal Comparison on Desktop, Stack on Mobile */}
-          <div ref={plyCardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {plyOptions.map((ply) => (
-              <Card3DTilt key={ply.id} className="h-full rounded-xl">
-                <div
-                  onMouseEnter={() => setActivePlyTab(ply.id)}
-                  className={`h-full bg-[#FAF7F2] rounded-xl border transition-all duration-300 flex flex-col overflow-hidden ${
-                    activePlyTab === ply.id
-                      ? "border-[#A65D32] shadow-md"
-                      : "border-[#E4DED3] hover:border-[#A65D32]/50 hover:shadow-sm"
-                  }`}
-                >
-                  {/* Visual Image Header */}
-                  <div className="relative w-full h-48 sm:h-52 bg-white p-3 border-b border-[#E4DED3]">
-                    <div className="relative w-full h-full rounded-lg overflow-hidden">
-                      <Image
-                        src={ply.image}
-                        alt={`${ply.name} cross section view`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover object-center"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="p-6 flex-1 flex flex-col justify-start">
-                    <h4 className="font-heading font-bold text-xl text-[#202A2E] mb-1">
-                      {ply.name}
-                    </h4>
-                    {ply.construction && (
-                      <div className="inline-block text-xs font-semibold text-[#A65D32] mb-3 bg-white px-2.5 py-0.5 rounded border border-[#E4DED3] self-start">
-                        Construction: {ply.construction}
-                      </div>
-                    )}
-
-                    <p className="text-sm text-[#62574D] leading-relaxed">
-                      {ply.description}
-                    </p>
-
-                    {ply.bestFor && ply.bestFor.length > 0 && (
-                      <div className="mt-4 pt-4 border-t border-[#E4DED3]/60 space-y-1.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#202A2E]">
-                          Best Suited For:
-                        </div>
-                        {ply.bestFor.map((item, bIdx) => (
-                          <div key={bIdx} className="text-xs text-[#62574D] flex items-start gap-1.5">
-                            <span className="text-[#A65D32] font-bold mt-0.5">•</span>
-                            <span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </Card3DTilt>
-            ))}
+          {/* Simple Auto-Swapping Card for 3-Ply, 5-Ply, 7-Ply (every 3 seconds) */}
+          <div ref={plyCardsRef}>
+            <SimplePlyCardSwap items={plyOptions} />
           </div>
         </div>
 
-        {/* =========================================================================
-            4. INTERACTIVE PLY SELECTION GUIDE ("Not Sure Which Box You Need?")
-        ========================================================================= */}
-        <div className="mb-8 pb-4 border-b border-[#E4DED3]">
-          <h3 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#202A2E] leading-tight">
-            Not Sure <span className="text-[#A65D32]">Which Box You Need?</span>
-          </h3>
-        </div>
+        {/* 4. INTERACTIVE PLY SELECTION GUIDE REMOVED */}
 
+        {false && (
         <div className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-8 lg:p-12 border border-[#E4DED3] mb-16 sm:mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Selectable Requirement Options */}
@@ -845,6 +780,7 @@ export default function BoxConstruction({ data }: { data?: any }) {
             )}
           </div>
         </div>
+        )}
 
         {/* =========================================================================
             5. PACKAGING SPECIFICATION CHECKLIST
@@ -880,6 +816,7 @@ export default function BoxConstruction({ data }: { data?: any }) {
         {/* =========================================================================
             6. COMPACT EDITORIAL CTA STRIP
         ========================================================================= */}
+        {false && (
         <div className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-8 lg:p-10 border border-[#E4DED3] flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
           <div className="max-w-xl">
             <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] leading-tight mb-2">
@@ -907,7 +844,96 @@ export default function BoxConstruction({ data }: { data?: any }) {
             </Link>
           </div>
         </div>
+        )}
       </div>
     </section>
+  );
+}
+
+function SimplePlyCardSwap({ items }: { items: PlyOption[] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (items.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % items.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [items.length]);
+
+  const current = items[activeIndex] || items[0];
+  if (!current) return null;
+
+  return (
+    <div className="bg-[#FAF7F2] rounded-2xl border border-[#E4DED3] shadow-sm overflow-hidden">
+      <div className="flex items-center justify-between gap-2 px-6 py-4 border-b border-[#E4DED3] bg-white/60">
+        <div className="flex items-center gap-2 flex-wrap">
+          {items.map((ply, idx) => (
+            <button
+              key={ply.id}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                activeIndex === idx
+                  ? "bg-[#A65D32] text-white shadow-xs"
+                  : "bg-white text-[#62574D] border border-[#E4DED3] hover:border-[#A65D32]/50"
+              }`}
+            >
+              {ply.name}
+            </button>
+          ))}
+        </div>
+        <span className="text-xs font-semibold text-[#62574D] hidden sm:inline">
+          0{activeIndex + 1} / 0{items.length}
+        </span>
+      </div>
+
+      <div
+        key={current.id}
+        className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[340px] transition-opacity duration-500"
+      >
+        <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+          <h4 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] mb-2">
+            {current.name}
+          </h4>
+
+          {current.construction && (
+            <div className="inline-block text-xs font-semibold text-[#A65D32] mb-4 bg-white px-3 py-1 rounded-md border border-[#E4DED3] self-start">
+              Construction: {current.construction}
+            </div>
+          )}
+
+          <p className="text-sm sm:text-base text-[#62574D] leading-relaxed mb-5">
+            {current.description}
+          </p>
+
+          {current.bestFor && current.bestFor.length > 0 && (
+            <div className="pt-4 border-t border-[#E4DED3] space-y-1.5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#202A2E]">
+                Best Suited For:
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {current.bestFor.map((item, bIdx) => (
+                  <div key={bIdx} className="text-xs sm:text-sm text-[#62574D] flex items-start gap-1.5">
+                    <span className="text-[#A65D32] font-bold mt-0.5">•</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="lg:col-span-6 relative min-h-[240px] lg:min-h-full bg-white border-t lg:border-t-0 lg:border-l border-[#E4DED3]">
+          <Image
+            src={current.image}
+            alt={`${current.name} cross section view`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-center"
+          />
+        </div>
+      </div>
+    </div>
   );
 }

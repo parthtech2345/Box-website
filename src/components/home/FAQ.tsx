@@ -75,7 +75,7 @@ export default function FAQ({ data }: { data?: any } = {}) {
         ========================================================================= */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 mb-12 sm:mb-16 border-b border-[#E4DED3]">
           {/* Left Column: Eyebrow + Main Big Headline */}
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
@@ -85,15 +85,15 @@ export default function FAQ({ data }: { data?: any } = {}) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={titleText || "Frequently Asked Questions"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+              text="Frequently Asked Questions"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitleText}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Quick answers on MOQ, custom sizing, ply selection, and delivery.
             </p>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function FAQ({ data }: { data?: any } = {}) {
             2. INTERACTIVE ANIMATED ACCORDION LIST (5 Technical Questions)
         ========================================================================= */}
         <div className="max-w-4xl mx-auto space-y-4 mb-14">
-          {faqsList.map((faq, idx) => {
+          {faqsList.filter((faq: any) => faq.id !== "item-1796996591365").slice(0, 5).map((faq, idx) => {
             const isOpen = openIdx === idx;
 
             return (

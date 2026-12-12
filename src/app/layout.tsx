@@ -4,9 +4,9 @@ import ScrollToTop from "@/components/ScrollToTop";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 export const metadata: Metadata = {
-  title: "AAVRIT PACKAGING | Industrial Corrugated Box Manufacturing India",
+  title: "Aademo PACKAGING | Industrial Corrugated Box Manufacturing India",
   description:
-    "AAVRIT PACKAGING – Protection in Every Layer. Engineered corrugated boxes, heavy-duty 3/5/7-ply industrial packaging, die-cut cartons, and sustainable kraft solutions manufactured in India.",
+    "Aademo PACKAGING – Protection in Every Layer. Engineered corrugated boxes, heavy-duty 3/5/7-ply industrial packaging, die-cut cartons, and sustainable kraft solutions manufactured in India.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

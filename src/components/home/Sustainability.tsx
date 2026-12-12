@@ -118,25 +118,25 @@ export default function Sustainability({ data }: { data?: any }) {
           }`}
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#78846A]/15 border border-[#78846A]/30 mb-3.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#78846A]" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#78846A]">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
                 {badge}
               </span>
             </div>
 
             <AnimatedWaveHeading
               as="h2"
-              text={title || "Packaging with Purpose"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+              text="Packaging with Purpose"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitle}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              100% recyclable kraft paper and eco-friendly corrugated solutions.
             </p>
           </div>
         </div>
@@ -144,7 +144,7 @@ export default function Sustainability({ data }: { data?: any }) {
         {/* =========================================================================
             2. TWO-COLUMN MAIN CONTENT AREA (Principles on Left, GIF on Right)
         ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-14 sm:mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* LEFT COLUMN: 4 Sustainability Principles */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
             {/* The Principles */}

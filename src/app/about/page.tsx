@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import AboutSectionsController from "@/components/about/AboutSectionsController";
 
 export const metadata: Metadata = {
-  title: "About Us | AAVRIT PACKAGING – Built on Purpose. Driven by Packaging.",
+  title: "About Us | Aademo PACKAGING – Built on Purpose. Driven by Packaging.",
   description:
-    "Discover the company, values, manufacturing approach, and sustainable kraft corrugated box engineering behind Aavrit Packaging in Gujarat, India.",
+    "Discover the company, values, manufacturing approach, and sustainable kraft corrugated box engineering behind Aademo Packaging in Gujarat, India.",
 };
 
 export default function AboutPage() {

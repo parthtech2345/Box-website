@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 
@@ -8,17 +8,31 @@ export default function ScrollToTop() {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const isPopStateRef = useRef(false);
 
-  // 1. Reset scroll to top on every route/page navigation
+  // Track browser Back/Forward navigation so we don't override scroll restoration
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "auto";
+    }
+    const handlePopState = () => {
+      isPopStateRef.current = true;
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  // 1. Reset scroll to top on forward navigation only (preserve position on Back/Forward)
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Set scroll restoration to manual so browser doesn't restore previous scroll position
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
+    if (isPopStateRef.current) {
+      isPopStateRef.current = false;
+      return;
     }
 
-    // If navigating to a page without a specific hash anchor, always start at the very top
+    // If navigating to a page without a specific hash anchor, start at the very top
     if (!window.location.hash) {
       window.scrollTo({
         top: 0,

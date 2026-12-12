@@ -114,7 +114,7 @@ export default function CoreValues({ data }: { data?: any }) {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 mb-10 sm:mb-12 border-b border-[#E4DED3]"
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="block mb-3.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
@@ -126,15 +126,15 @@ export default function CoreValues({ data }: { data?: any }) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={title || "Our Core Values"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight block"
+              text="Our Core Values"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight block"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitle}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Integrity, quality, and sustainability in every corrugated box.
             </p>
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function CoreValues({ data }: { data?: any }) {
                 <Layers className="w-4 h-4" />
               </div>
               <p className="text-xs text-[#62574D] leading-relaxed">
-                <span className="font-bold text-[#493629]">Engineered with Purpose:</span> Every layer of our corrugated board mirrors our commitment to quality, durability, and trusted client partnerships.
+                <span className="font-bold text-[#493629]">Built to Protect:</span> Strong, reliable corrugated boxes made to keep your products safe from factory to doorstep.
               </p>
             </div>
           </div>

@@ -137,15 +137,15 @@ export default function VisionMission({ data }: { data?: any }) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={mainHeading || "From Vision to Reality"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.15] tracking-tight block"
+              text="From Vision to Reality"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.15] tracking-tight block"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {supportingText}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              Clear purpose and measurable standards guiding every box we make.
             </p>
           </div>
         </div>
@@ -157,8 +157,9 @@ export default function VisionMission({ data }: { data?: any }) {
           {/* CARD 01: OUR VISION */}
           <div
             ref={visionCardRef}
-            className="group relative rounded-xl p-5 sm:p-6 bg-white border border-[#E4DED3] hover:border-[#A65D32]/50 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden"
+            className="group relative rounded-xl p-5 sm:p-6 bg-white border border-[#E4DED3] hover:border-[#A65D32]/50 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-[#A65D32] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
             <div>
               {/* Card Header: Centered Pill */}
               <div className="flex items-center justify-center mb-4">
@@ -183,47 +184,21 @@ export default function VisionMission({ data }: { data?: any }) {
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A7B6E]">
                   Key Strategic Pillars
                 </span>
-                <span className="text-[10px] font-mono text-[#A65D32] font-semibold">
-                  {activeVisionChecks.length}/{vision.checkpoints.length} Verified
-                </span>
               </div>
 
-              {/* Checkpoints Checklist */}
+              {/* Checkpoints List (clean reversible hover) */}
               <div className="space-y-1.5">
-                {(vision?.checkpoints || []).map((point: string, idx: number) => {
-                  const isChecked = activeVisionChecks.includes(idx);
-                  return (
-                    <div
-                      key={idx}
-                      onMouseEnter={() => handleVisionHover(idx)}
-                      tabIndex={0}
-                      onFocus={() => handleVisionHover(idx)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 cursor-pointer border ${
-                        isChecked
-                          ? "bg-[#FAF7F2] border-[#A65D32]/40 text-[#202A2E] shadow-2xs"
-                          : "bg-[#FAF7F2]/40 border-transparent text-[#62574D] hover:bg-[#FAF7F2] hover:border-[#E8D5B8] hover:text-[#202A2E]"
-                      }`}
-                    >
-                      {/* Check Icon with dynamic tick animation */}
-                      <div
-                        className={`w-4.5 h-4.5 rounded-md flex items-center justify-center shrink-0 transition-all duration-200 ${
-                          isChecked
-                            ? "bg-[#A65D32] text-white scale-100 shadow-xs"
-                            : "bg-white border border-[#D1B48C] text-transparent scale-90"
-                        }`}
-                      >
-                        <Check
-                          className={`w-3 h-3 stroke-[3] transition-all duration-200 ${
-                            isChecked ? "scale-100 opacity-100" : "scale-75 opacity-0"
-                          }`}
-                        />
-                      </div>
-                      <span className="text-xs font-medium leading-snug">
-                        {point}
-                      </span>
-                    </div>
-                  );
-                })}
+                {(vision?.checkpoints || []).map((point: string, idx: number) => (
+                  <div
+                    key={idx}
+                    className="group/item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 border bg-[#FAF7F2]/40 border-transparent text-[#62574D] hover:bg-[#FAF7F2] hover:border-[#A65D32]/40 hover:text-[#202A2E]"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#A65D32]/40 group-hover/item:bg-[#A65D32] group-hover/item:scale-125 transition-all duration-200 shrink-0" />
+                    <span className="text-xs font-medium leading-snug">
+                      {point}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -231,8 +206,9 @@ export default function VisionMission({ data }: { data?: any }) {
           {/* CARD 02: OUR MISSION */}
           <div
             ref={missionCardRef}
-            className="group relative rounded-xl p-5 sm:p-6 bg-white border border-[#E4DED3] hover:border-[#A65D32]/50 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden"
+            className="group relative rounded-xl p-5 sm:p-6 bg-white border border-[#E4DED3] hover:border-[#A65D32]/50 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-[#A65D32] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
             <div>
               {/* Card Header: Centered Pill */}
               <div className="flex items-center justify-center mb-4">
@@ -257,47 +233,21 @@ export default function VisionMission({ data }: { data?: any }) {
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A7B6E]">
                   Operational Standards
                 </span>
-                <span className="text-[10px] font-mono text-[#A65D32] font-semibold">
-                  {activeMissionChecks.length}/{mission.checkpoints.length} Verified
-                </span>
               </div>
 
-              {/* Checkpoints Checklist */}
+              {/* Checkpoints List (clean reversible hover) */}
               <div className="space-y-1.5">
-                {(mission?.checkpoints || []).map((point: string, idx: number) => {
-                  const isChecked = activeMissionChecks.includes(idx);
-                  return (
-                    <div
-                      key={idx}
-                      onMouseEnter={() => handleMissionHover(idx)}
-                      tabIndex={0}
-                      onFocus={() => handleMissionHover(idx)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 cursor-pointer border ${
-                        isChecked
-                          ? "bg-[#FAF7F2] border-[#A65D32]/40 text-[#202A2E] shadow-2xs"
-                          : "bg-[#FAF7F2]/40 border-transparent text-[#62574D] hover:bg-[#FAF7F2] hover:border-[#E8D5B8] hover:text-[#202A2E]"
-                      }`}
-                    >
-                      {/* Check Icon with dynamic tick animation */}
-                      <div
-                        className={`w-4.5 h-4.5 rounded-md flex items-center justify-center shrink-0 transition-all duration-200 ${
-                          isChecked
-                            ? "bg-[#A65D32] text-white scale-100 shadow-xs"
-                            : "bg-white border border-[#D1B48C] text-transparent scale-90"
-                        }`}
-                      >
-                        <Check
-                          className={`w-3 h-3 stroke-[3] transition-all duration-200 ${
-                            isChecked ? "scale-100 opacity-100" : "scale-75 opacity-0"
-                          }`}
-                        />
-                      </div>
-                      <span className="text-xs font-medium leading-snug">
-                        {point}
-                      </span>
-                    </div>
-                  );
-                })}
+                {(mission?.checkpoints || []).map((point: string, idx: number) => (
+                  <div
+                    key={idx}
+                    className="group/item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-200 border bg-[#FAF7F2]/40 border-transparent text-[#62574D] hover:bg-[#FAF7F2] hover:border-[#A65D32]/40 hover:text-[#202A2E]"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#A65D32]/40 group-hover/item:bg-[#A65D32] group-hover/item:scale-125 transition-all duration-200 shrink-0" />
+                    <span className="text-xs font-medium leading-snug">
+                      {point}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

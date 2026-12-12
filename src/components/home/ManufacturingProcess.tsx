@@ -236,6 +236,15 @@ export default function ManufacturingProcess({ data }: { data?: any }) {
     return () => ctx.revert();
   }, []);
 
+  // Auto-advance active stage every 3 seconds
+  useEffect(() => {
+    if (stages.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveStage((prev) => (prev + 1) % stages.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [stages.length]);
+
   const currentStage = stages[activeStage] || stages[0];
   const CurrentIcon = currentStage.icon;
 
@@ -253,7 +262,7 @@ export default function ManufacturingProcess({ data }: { data?: any }) {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 mb-10 sm:mb-12 border-b border-[#E4DED3]"
         >
           {/* Left Column: Eyebrow + Main Big Headline */}
-          <div className="max-w-xl">
+          <div className="min-w-0">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/20 mb-3.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
@@ -263,90 +272,20 @@ export default function ManufacturingProcess({ data }: { data?: any }) {
 
             <AnimatedWaveHeading
               as="h2"
-              text={titleText || "Precision in Every Stage"}
-              className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-[#202A2E] leading-[1.1] tracking-tight"
+              text="Precision in Every Stage"
+              className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl lg:whitespace-nowrap text-[#202A2E] leading-[1.1] tracking-tight"
             />
           </div>
 
           {/* Right Column: Context Description with Accent Border */}
-          <div className="max-w-md lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
-            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed">
-              {subtitleText}
+          <div className="min-w-0 lg:border-l-2 lg:border-[#D1B48C]/60 lg:pl-6 pb-1">
+            <p className="text-sm sm:text-base text-[#62574D] font-normal leading-relaxed lg:whitespace-nowrap">
+              From raw paper reels to finished boxes with consistent quality.
             </p>
           </div>
         </div>
 
-        {/* INTERACTIVE 6-STAGE HORIZONTAL PRODUCTION TIMELINE TRACK */}
-        <div className="mb-10 sm:mb-12">
-          {/* Timeline Track with Progressive Connecting Line */}
-          <div className="relative">
-            {/* Background Base Rail Line */}
-            <div className="hidden lg:block absolute top-7 left-8 right-8 h-0.5 bg-[#E4DED3]" />
-
-            {/* Active Progress Bar */}
-            <div
-              className="hidden lg:block absolute top-7 left-8 h-0.5 bg-[#A65D32] transition-all duration-500 ease-out"
-              style={{
-                width: `${(activeStage / Math.max(1, stages.length - 1)) * 90}%`,
-              }}
-            />
-
-            {/* Stage Interactive Trigger Nodes */}
-            <div ref={timelineRef} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 relative z-10">
-              {stages.map((stg, idx) => {
-                const IconComponent = stg.icon;
-                const isActive = activeStage === idx;
-                const isPast = activeStage > idx;
-
-                return (
-                  <button
-                    key={stg.id || idx}
-                    type="button"
-                    onClick={() => setActiveStage(idx)}
-                    className={`group text-left p-3.5 sm:p-4 rounded-xl border transition-all duration-300 flex flex-col justify-between ${isActive
-                      ? "bg-[#FAF7F2] border-[#A65D32] shadow-md ring-1 ring-[#A65D32]"
-                      : "bg-[#FFFFFF] border-[#E4DED3] hover:border-[#D1B48C] hover:bg-[#FAF7F2]"
-                      }`}
-                  >
-                    {/* Top Node Indicator: Circle + Icon */}
-                    <div className="flex items-center justify-between mb-3">
-                      <div
-                        className={`w-8 h-8 rounded-full flex items-center justify-center font-heading font-bold text-xs transition-all duration-200 ${isActive
-                          ? "bg-[#A65D32] text-white shadow-xs scale-110"
-                          : isPast
-                            ? "bg-[#493629] text-white"
-                            : "bg-[#FAF7F2] border border-[#E4DED3] text-[#62574D] group-hover:border-[#A65D32]"
-                          }`}
-                      >
-                        {stg.number}
-                      </div>
-
-                      <IconComponent
-                        className={`w-4 h-4 transition-colors ${isActive
-                          ? "text-[#A65D32]"
-                          : "text-[#62574D]/60 group-hover:text-[#493629]"
-                          }`}
-                      />
-                    </div>
-
-                    {/* Stage Name */}
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#A65D32] block mb-0.5">
-                        STAGE {stg.number}
-                      </span>
-                      <h4
-                        className={`font-heading font-bold text-xs sm:text-sm leading-snug transition-colors line-clamp-2 ${isActive ? "text-[#202A2E]" : "text-[#62574D] group-hover:text-[#202A2E]"
-                          }`}
-                      >
-                        {stg.title}
-                      </h4>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        {/* 6-STAGE PRODUCTION TIMELINE TRACK REMOVED */}
 
         {/* EXPANDED ACTIVE STAGE SHOWCASE (2-Column Editorial Box) */}
         <div ref={showcaseRef} className="rounded-2xl bg-[#FAF7F2] border border-[#E4DED3] p-6 sm:p-8 lg:p-10 mb-12 shadow-xs transition-all duration-500">

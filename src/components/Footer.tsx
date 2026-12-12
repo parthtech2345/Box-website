@@ -41,7 +41,7 @@ export default function Footer() {
               </svg>
               <div className="flex flex-col leading-none">
                 <span className="font-heading font-extrabold text-xl tracking-tight text-white">
-                  AAVRIT
+                  Aademo
                 </span>
                 <span className="text-[10px] font-bold tracking-[0.28em] uppercase mt-0.5 text-[#D1B48C]">
                   PACKAGING
@@ -218,7 +218,7 @@ export default function Footer() {
             </h4>
             <div className="space-y-2.5 text-sm text-[#8C989E]">
               <a
-                href="https://maps.google.com/?q=Plot+No.+42,+Phase+II+GIDC+Industrial+Estate,+Gujarat+382445,+India"
+                href="https://maps.google.com/?q=Put+your+location"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Open in Google Maps"
@@ -226,19 +226,19 @@ export default function Footer() {
               >
                 <MapPin className="w-4 h-4 text-[#E97835] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                 <span className="group-hover:text-[#E97835] transition-colors">
-                  Plot No. 42, Phase II GIDC Industrial Estate, Gujarat 382445, India
+                  Put your location
                 </span>
               </a>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#E97835] shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-white transition-colors">
-                  +91 98765 43210
+                <a href="tel:+910000000000" className="hover:text-white transition-colors">
+                  +91 0000000000
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#E97835] shrink-0" />
-                <a href="mailto:inquiry@aavritpackaging.com" className="hover:text-white transition-colors">
-                  inquiry@aavritpackaging.com
+                <a href="mailto:inqueryour@gamil.com" className="hover:text-white transition-colors">
+                  inqueryour@gamil.com
                 </a>
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function Footer() {
       {/* Bottom Legal Sub-Footer */}
       <div className="border-t border-[#2C383D] py-5 px-4 sm:px-6 lg:px-8 text-xs text-[#8C989E]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p>© 2026 AAVRIT PACKAGING. All Rights Reserved.</p>
+          <p>© 2026 Aademo PACKAGING. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy

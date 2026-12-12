@@ -100,24 +100,26 @@ export default function CTA({ data }: { data?: any } = {}) {
               {subtitleText}
             </p>
 
-            {/* Dual CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8">
-              {/* Primary CTA: Request a Quote */}
-              <Link
-                href={primaryButtonLink}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-[#A65D32] text-white text-base font-semibold hover:bg-[#8e4f2b] transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 group active:scale-[0.98]"
-              >
-                <span>{primaryButtonText}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-
-              {/* Secondary CTA: Call */}
-              <a
-                href={`tel:${secondaryButtonText}`}
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg bg-[#FAF7F2] text-[#493629] text-base font-semibold border border-[#D1B48C]/60 hover:bg-[#F2ECE1] hover:border-[#A65D32] hover:text-[#202A2E] transition-all duration-200 active:scale-[0.98]"
-              >
-                <span>{secondaryButtonText}</span>
-              </a>
+            {/* Compact Highlight Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+              <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E4DED3] hover:border-[#A65D32]/60 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-default">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A65D32] mb-0.5">
+                  Fast Quotes
+                </p>
+                <p className="text-xs text-[#62574D]">24-hour pricing turnaround</p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E4DED3] hover:border-[#A65D32]/60 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-default">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A65D32] mb-0.5">
+                  Lab Tested
+                </p>
+                <p className="text-xs text-[#62574D]">Verified burst &amp; ECT strength</p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E4DED3] hover:border-[#A65D32]/60 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-default">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A65D32] mb-0.5">
+                  Pan-India
+                </p>
+                <p className="text-xs text-[#62574D]">Reliable bulk dispatch</p>
+              </div>
             </div>
 
             {/* Compact Supporting Value Line */}
@@ -154,29 +156,24 @@ export default function CTA({ data }: { data?: any } = {}) {
                 />
               </div>
 
-              {/* Attractive Bottom Floating Action Bar */}
-              <div className="p-3.5 sm:p-4 bg-white/95 backdrop-blur-md border-t border-[#E4DED3] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#A65D32]/10 flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4 text-[#A65D32]" />
+              {/* Centered Clickable Support Line */}
+              <div className="p-3.5 sm:p-4 bg-white/95 backdrop-blur-md border-t border-[#E4DED3] flex items-center justify-center">
+                <a
+                  href="tel:+910000000000"
+                  className="flex items-center gap-2.5 group hover:opacity-85 transition-opacity"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-[#A65D32]/10 flex items-center justify-center shrink-0 group-hover:bg-[#A65D32] transition-colors">
+                    <Phone className="w-4 h-4 text-[#A65D32] group-hover:text-white transition-colors" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[#78846A]">
                       Direct Support Line
                     </p>
-                    <p className="text-xs sm:text-sm font-bold text-[#202A2E]">
-                      +91 98765 43210
+                    <p className="text-xs sm:text-sm font-bold text-[#202A2E] group-hover:text-[#A65D32] transition-colors">
+                      +91 0000000000
                     </p>
                   </div>
-                </div>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#A65D32] text-white text-xs font-semibold hover:bg-[#8e4f2b] transition-colors shadow-sm"
-                >
-                  <span>Connect Now</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </a>
               </div>
             </div>
           </div>

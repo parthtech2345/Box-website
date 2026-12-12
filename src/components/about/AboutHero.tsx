@@ -17,7 +17,7 @@ export default function AboutHero({ data }: { data?: any }) {
   const breadcrumbCurrent = data?.breadcrumbCurrent || "About Us";
   const backgroundImage = data?.backgroundImage || "/about/Professional Corrugated Packaging Display.png";
   const mascotImage = data?.mascotImage || "/about/worker-mascot-clean.png";
-  const mascotAlt = data?.mascotAlt || "AAVRIT PACKAGING Employee Welcoming Visitors";
+  const mascotAlt = data?.mascotAlt || "Aademo PACKAGING Employee Welcoming Visitors";
   const speechBubbleTitle = data?.speechBubbleTitle || "Let's Get to Know Us!";
   const speechBubbleSubtitle = data?.speechBubbleSubtitle || "Discover the passion & precision behind every box";
 

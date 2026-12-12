@@ -54,25 +54,25 @@ export default function Header() {
           {/* Left Side: Phone & Email */}
           <div className="flex items-center gap-4 text-[11px] sm:text-xs">
             <a
-              href="tel:+919876543210"
+              href="tel:+910000000000"
               className="flex items-center gap-1.5 hover:text-[#E97835] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#E97835]" />
-              <span className="font-semibold text-white">+91 98765 43210</span>
+              <span className="font-semibold text-white">+91 0000000000</span>
             </a>
             <span className="text-[#D1B48C]/40">•</span>
             <a
-              href="mailto:inquiry@aavritpackaging.com"
+              href="mailto:inqueryour@gamil.com"
               className="flex items-center gap-1.5 hover:text-[#E97835] transition-colors"
             >
               <Mail className="w-3.5 h-3.5 text-[#E97835]" />
-              <span className="text-white/90">inquiry@aavritpackaging.com</span>
+              <span className="text-white/90">inqueryour@gamil.com</span>
             </a>
           </div>
 
           {/* Right Side: Factory Address */}
           <a
-            href="https://maps.google.com/?q=Plot+No.+42,+Phase+II+GIDC+Industrial+Estate,+Gujarat+382445,+India"
+            href="https://maps.google.com/?q=Put+your+location"
             target="_blank"
             rel="noopener noreferrer"
             title="Open in Google Maps"
@@ -80,7 +80,7 @@ export default function Header() {
           >
             <MapPin className="w-3.5 h-3.5 text-[#D1B48C] group-hover:text-[#E97835] transition-colors" />
             <span className="group-hover:text-[#E97835] transition-colors">
-              Plot No. 42, Phase II GIDC, Gujarat, India
+              Put your location
             </span>
           </a>
         </div>
@@ -95,7 +95,7 @@ export default function Header() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Official AAVRIT PACKAGING Logo */}
+          {/* Official Aademo PACKAGING Logo */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <svg
               viewBox="0 0 44 44"
@@ -130,7 +130,7 @@ export default function Header() {
                   isTransparent ? "text-white" : "text-[#202A2E]"
                 }`}
               >
-                AAVRIT
+                Aademo
               </span>
               <span
                 className={`text-[9px] sm:text-[10px] font-bold tracking-[0.28em] uppercase mt-0.5 ${
@@ -285,6 +285,15 @@ export default function Header() {
             {/* Rounded Pill CTA Button */}
             <Link
               href="/contact#inquiry-form"
+              onClick={(e) => {
+                if (typeof window !== "undefined" && window.location.pathname === "/contact") {
+                  const el = document.getElementById("inquiry-form");
+                  if (el) {
+                    e.preventDefault();
+                    el.scrollIntoView({ behavior: "smooth" });
+                  }
+                }
+              }}
               className="h-10 inline-flex items-center justify-center gap-2 px-6 bg-[#E97835] hover:bg-[#d46927] text-white text-xs font-bold tracking-wider uppercase rounded-full shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.98]"
             >
               <span>Request a Quote</span>

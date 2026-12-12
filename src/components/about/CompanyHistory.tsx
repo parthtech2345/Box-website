@@ -58,18 +58,18 @@ export default function CompanyHistory({ data }: { data?: any }) {
   const statsRef = useRef<HTMLDivElement | null>(null);
   const counterRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
-  const badge = data?.badge || "ABOUT AAVRIT PACKAGING";
-  const title = data?.title || "Protection Begins With Better Packaging.";
-  const firstParagraph =
+  const badge = (data?.badge || "ABOUT Aademo PACKAGING").replace(/aavrit/gi, "Aademo");
+  const title = (data?.title || "Protection Begins With Better Packaging.").replace(/aavrit/gi, "Aademo");
+  const firstParagraph = (
     data?.firstParagraph ||
-    "At AAVRIT Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence.";
+    "At Aademo Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence."
+  ).replace(/aavrit/gi, "Aademo");
   const secondParagraph =
     data?.secondParagraph ||
     "From customized corrugated boxes to dependable bulk packaging solutions, our focus is on understanding business requirements and creating packaging that combines strength, practicality and value.";
-  const facilityImage = data?.facilityImage || "/home/company img.png";
+  const facilityImage = "/images/about-facility.jpg";
   const facilityImageAlt =
-    data?.facilityImageAlt ||
-    "AAVRIT PACKAGING modern corrugated cardboard packaging manufacturing facility in India";
+    "Aademo PACKAGING modern corrugated cardboard packaging manufacturing facility in India";
   const qualities: string[] =
     data?.qualities && data.qualities.length > 0
       ? data.qualities
