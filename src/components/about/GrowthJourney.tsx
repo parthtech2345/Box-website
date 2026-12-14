@@ -71,15 +71,14 @@ export default function GrowthJourney({ data }: { data?: any }) {
     <section
       id="growth-journey"
       ref={containerRef}
-      className="relative w-full bg-[#FFFFFF] border-b border-[#E4DED3]"
-      style={{ height: "620vh" }}
+      className="relative w-full bg-[#FFFFFF] border-b border-[#E4DED3] lg:h-[620vh]"
       aria-label="Our Journey: From Inception to Today"
     >
       {/* 
-        Sticky Viewport: Pure White background (#FFFFFF)
+        Sticky Viewport (Desktop lg+): Pure White background (#FFFFFF)
         Matching exact 2-column header design from all sections
       */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between overflow-hidden px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-6 sm:pb-8 select-none z-20 bg-[#FFFFFF]">
+      <div className="hidden lg:flex sticky top-0 h-screen w-full flex-col justify-between overflow-hidden px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-6 sm:pb-8 select-none z-20 bg-[#FFFFFF]">
         
         {/* =========================================================================
             1. SECTION HEADER (Matching Exact All-Section 2-Column Split Theme)
@@ -218,6 +217,54 @@ export default function GrowthJourney({ data }: { data?: any }) {
           </div>
         </div>
 
+      </div>
+
+      {/* Mobile & Tablet (< lg): Clean Vertical Timeline */}
+      <div className="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div className="pb-6 mb-8 border-b border-[#E4DED3]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A65D32]/10 border border-[#A65D32]/25 mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A65D32]" />
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#A65D32]">
+              {badge}
+            </span>
+          </div>
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#202A2E] leading-tight mb-2">
+            Our Growth Journey
+          </h2>
+          <p className="text-sm text-[#62574D] leading-relaxed">
+            Milestones of innovation, capacity expansion, and trusted partnerships.
+          </p>
+        </div>
+
+        <div className="relative pl-6 border-l-2 border-[#E4DED3] space-y-8">
+          {milestones.map((m: any) => (
+            <article key={m.id} className="relative">
+              <span className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#A65D32] border-2 border-white shadow-xs" />
+              <div className="bg-[#FAF7F2] rounded-2xl border border-[#E4DED3] p-4 sm:p-5 space-y-3">
+                <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-[#E8D5B8] bg-white">
+                  <Image
+                    src={m.image}
+                    alt={`${m.year} - ${m.headline}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <div>
+                  <span className="font-heading text-2xl font-bold text-[#A65D32] leading-none block mb-1">
+                    {m.year}
+                  </span>
+                  <h3 className="font-heading text-lg font-bold text-[#202A2E] leading-snug mb-1.5">
+                    {m.headline}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#62574D] leading-relaxed">
+                    {m.description}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
