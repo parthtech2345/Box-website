@@ -272,16 +272,6 @@ export default function CustomBoxTypes({ data }: CustomBoxTypesProps = {}) {
                     <span className="font-semibold text-[#A65D32]">{item.productionDays}</span>
                   </div>
                 </div>
-
-                <div className="mt-5 pt-3">
-                  <Link
-                    href="#custom-calculator"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#A65D32] text-[#202A2E] hover:text-white text-xs font-bold transition-all border border-[#E4DED3] hover:border-transparent group-hover:shadow-xs cursor-pointer"
-                  >
-                    <span>{item.buttonText || "Configure This Box"}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
               </div>
             </div>
           ))}

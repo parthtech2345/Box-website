@@ -6,13 +6,12 @@ import Footer from "@/components/Footer";
 import {
   BlogsHero,
   BlogsListClient,
-  BlogsListingCTA,
+  BlogsFAQ,
 } from "@/components/blogs";
 import {
   getAllBlogs,
   getFeaturedBlog,
   getBlogsBanner,
-  getBlogsListingCTA,
   getBlogsSEO,
 } from "@/lib/blogData";
 
@@ -55,12 +54,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function BlogsPageContent() {
   await connection();
-  const [blogs, featuredBlog, bannerData, listingCtaData, seo] =
+  const [blogs, featuredBlog, bannerData, seo] =
     await Promise.all([
       getAllBlogs(),
       getFeaturedBlog(),
       getBlogsBanner(),
-      getBlogsListingCTA(),
       getBlogsSEO(),
     ]);
 
@@ -79,8 +77,8 @@ async function BlogsPageContent() {
       {/* 3. Interactive Listing with Search & Category Filters */}
       <BlogsListClient blogs={blogs} featuredBlog={featuredBlog} />
 
-      {/* 4. Listing CTA Section */}
-      <BlogsListingCTA data={listingCtaData} />
+      {/* 4. Blog FAQs Section */}
+      <BlogsFAQ />
     </>
   );
 }

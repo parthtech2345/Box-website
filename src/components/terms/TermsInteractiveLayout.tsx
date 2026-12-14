@@ -661,7 +661,7 @@ export default function TermsInteractiveLayout() {
                       <span>Plant & Office</span>
                     </div>
                     <span className="text-[#62574D] leading-tight block">
-                      Plot No. 42, Phase II GIDC Industrial Estate, Gujarat 382445, India
+                      Put your location
                     </span>
                   </div>
 
@@ -671,10 +671,10 @@ export default function TermsInteractiveLayout() {
                       <span>Phone Line</span>
                     </div>
                     <a
-                      href="tel:+919876543210"
+                      href="tel:+910000000000"
                       className="text-[#62574D] hover:text-[#E97835] font-semibold block transition-colors"
                     >
-                      +91 98765 43210
+                      +91 0000000000
                     </a>
                   </div>
 
@@ -684,10 +684,10 @@ export default function TermsInteractiveLayout() {
                       <span>Email Inquiries</span>
                     </div>
                     <a
-                      href="mailto:inquiry@aavritpackaging.com"
+                      href="mailto:inqueryour@gamil.com"
                       className="text-[#62574D] hover:text-[#E97835] font-semibold block transition-colors truncate"
                     >
-                      inquiry@aavritpackaging.com
+                      inqueryour@gamil.com
                     </a>
                   </div>
                 </div>

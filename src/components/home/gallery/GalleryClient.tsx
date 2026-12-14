@@ -184,9 +184,6 @@ export default function GalleryClient({ data }: GalleryClientProps = {}) {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <GalleryCTA data={data?.cta} />
-
       {/* Lightbox Modal matching Website Theme (2-Column Split: Image Left, Details & Keypoints Right) */}
       {selectedImage && (
         <div

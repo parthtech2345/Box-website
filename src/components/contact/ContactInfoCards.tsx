@@ -21,25 +21,25 @@ interface ContactInfoCardsProps {
 const DEFAULT_INFO_LIST = [
   {
     title: "Direct Phone Line",
-    value: "+91 98765 43210",
+    value: "+91 0000000000",
     subtext: "Technical inquiries & rapid quotes",
-    href: "tel:+919876543210",
+    href: "tel:+910000000000",
     actionText: "Call Now",
     icon: Phone,
   },
   {
     title: "Official Email Desk",
-    value: "inquiry@aavritpackaging.com",
+    value: "inqueryour@gamil.com",
     subtext: "Send purchase RFPs & specifications",
-    href: "mailto:inquiry@aavritpackaging.com",
+    href: "mailto:inqueryour@gamil.com",
     actionText: "Send Email",
     icon: Mail,
   },
   {
     title: "Plant & Head Office",
-    value: "Plot No. 42, Phase II GIDC",
-    subtext: "Gujarat 382445, India",
-    href: "https://maps.google.com/?q=Plot+No.+42,+Phase+II+GIDC+Industrial+Estate,+Gujarat+382445,+India",
+    value: "Put your location",
+    subtext: "View plant & office location",
+    href: "https://maps.google.com/?q=Put+your+location",
     actionText: "View on Map",
     target: "_blank",
     icon: MapPin,
@@ -71,13 +71,7 @@ export default function ContactInfoCards({ data }: ContactInfoCardsProps = {}) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
 
-  const infoList = (data?.cards && data.cards.length > 0)
-    ? data.cards.map((c) => ({
-        ...c,
-        icon: getCardLucideIcon(c.icon),
-        target: c.href?.startsWith("http") ? "_blank" : undefined,
-      }))
-    : DEFAULT_INFO_LIST;
+  const infoList = DEFAULT_INFO_LIST;
 
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current || !gridRef.current) return;

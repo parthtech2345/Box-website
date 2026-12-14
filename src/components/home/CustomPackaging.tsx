@@ -445,37 +445,6 @@ export default function CustomPackaging({ data }: { data?: any } = {}) {
             })}
           </div>
         </div>
-
-        {/* REFINED BOTTOM INQUIRY STRIP (Harmonious with White + Kraft Industrial Theme) */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF7F2] border border-[#E4DED3] flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xs">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 text-center sm:text-left">
-            <div className="w-12 h-12 rounded-xl bg-white border border-[#E4DED3] flex items-center justify-center text-[#A65D32] shrink-0 shadow-2xs mx-auto sm:mx-0">
-              <PackageCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#A65D32]/10 text-[#A65D32] text-[11px] font-bold uppercase tracking-wider mb-1.5">
-                <span>{ctaBadgeText}</span>
-              </div>
-              <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#202A2E] leading-tight">
-                {ctaTitleText}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#62574D] mt-1 leading-relaxed">
-                {ctaDescText}
-              </p>
-            </div>
-          </div>
-
-          <div className="shrink-0 w-full sm:w-auto">
-            <Link
-              href={ctaButtonLink}
-              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#493629] text-white font-heading font-semibold text-sm tracking-wide hover:bg-[#A65D32] transition-all duration-200 shadow-sm active:scale-95 group/btn"
-            >
-              <span>{ctaButtonText}</span>
-              <ArrowRight className="w-4 h-4 text-[#D1B48C] group-hover/btn:translate-x-1 transition-transform duration-200" />
-            </Link>
-          </div>
-        </div>
-
       </div>
     </section>
   );

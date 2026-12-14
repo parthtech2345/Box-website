@@ -3,6 +3,7 @@ export { default as FeaturedBlogCard } from "./FeaturedBlogCard";
 export { default as BlogCard } from "./BlogCard";
 export { default as BlogsListClient } from "./BlogsListClient";
 export { default as BlogsListingCTA } from "./BlogsListingCTA";
+export { default as BlogsFAQ } from "./BlogsFAQ";
 export { default as BlogDetailHero } from "./BlogDetailHero";
 export { default as BlogCoverImage } from "./BlogCoverImage";
 export { default as BlogTableOfContents } from "./BlogTableOfContents";

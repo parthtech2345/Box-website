@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ProductFAQs from "./ProductFAQs";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
@@ -460,25 +461,6 @@ function ProductCatalogContent() {
                   );
                 })}
               </nav>
-
-              {/* Custom Inquiries Helper Box */}
-              <div className="mt-6 pt-5 border-t border-[#E4DED3]">
-                <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E4DED3]">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A65D32] block mb-1">
-                    Need Custom Sizing?
-                  </span>
-                  <p className="text-xs text-[#62574D] leading-relaxed mb-3">
-                    We fabricate custom-cut corrugated cartons with specialized fluting and GSM specs.
-                  </p>
-                  <a
-                    href="#quote"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A65D32] hover:text-[#493629]"
-                  >
-                    <span>Request Custom Quote</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
             </aside>
 
             {/* Right Column: Product Cards Grid (9 cols on desktop) */}
@@ -583,41 +565,9 @@ function ProductCatalogContent() {
       </section>
 
       {/* =========================================================================
-          3. CUSTOM MANUFACTURING CTA STRIP
+          3. PRODUCT FAQS SECTION
       ========================================================================= */}
-      <section
-        ref={ctaSectionRef}
-        className="w-full bg-[#202A2E] text-white py-12 px-4 sm:px-6 lg:px-8 border-t border-[#344247]"
-      >
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-2">
-              Require Custom Box Dimensions or Heavy-Duty GSM Specifications?
-            </h3>
-            <p className="text-sm text-[#F5F2EB]/80 leading-relaxed">
-              We manufacture customized corrugation setups, tailored flute combinations (B, C, E, BC, AAC),
-              and proprietary moisture-resistant barrier coatings for high-volume enterprise orders.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <a
-              href="#quote"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#E97835] hover:bg-[#A65D32] text-white text-sm font-bold tracking-wide transition-colors shadow-md"
-            >
-              <span>Get Custom Quote</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="tel:+919876543210"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/15 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-[#E97835]" />
-              <span>+91 98765 43210</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <ProductFAQs />
     </div>
   );
 }

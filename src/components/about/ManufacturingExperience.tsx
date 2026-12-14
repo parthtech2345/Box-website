@@ -219,6 +219,7 @@ export default function ManufacturingExperience({ data }: { data?: any }) {
               </div>
 
               {/* Technical Specifications Grid */}
+              {selectedProject.technicalDetails && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="p-3.5 rounded-xl bg-white border border-[#E8D5B8]">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#A65D32] uppercase mb-1">
@@ -260,6 +261,7 @@ export default function ManufacturingExperience({ data }: { data?: any }) {
                   </p>
                 </div>
               </div>
+              )}
 
               {/* Action Button */}
               <div className="pt-2 flex justify-end">

@@ -26,7 +26,7 @@ const DEFAULT_CONTACT_FAQS: ContactFAQItem[] = [
   {
     question: "How can I request a packaging quotation?",
     answer:
-      "You can submit your requirements through our online inquiry form on this page, or reach out to our team directly via phone (+91 98765 43210) or email (inquiry@aavritpackaging.com) with your box dimensions, required ply construction, and estimated order volume.",
+      "You can submit your requirements through our online inquiry form on this page, or reach out to our team directly via phone (+91 0000000000) or email (inqueryour@gamil.com) with your box dimensions, required ply construction, and estimated order volume.",
   },
   {
     question: "What information should I provide for a custom packaging inquiry?",
@@ -41,12 +41,12 @@ const DEFAULT_CONTACT_FAQS: ContactFAQItem[] = [
   {
     question: "Can I share reference images or packaging specifications?",
     answer:
-      "Absolutely. You can attach reference box photographs, technical CAD drawings, or structural specification sheets directly via the file upload field in our inquiry form, or email them to inquiry@aavritpackaging.com.",
+      "Absolutely. You can attach reference box photographs, technical CAD drawings, or structural specification sheets directly via the file upload field in our inquiry form, or email them to inqueryour@gamil.com.",
   },
   {
     question: "How can I contact the company for product-related questions?",
     answer:
-      "You can call our direct customer support desk at +91 98765 43210 during plant operating hours (Monday to Saturday: 9:00 AM – 6:30 PM), send us an email, or visit our manufacturing facility in GIDC Industrial Estate, Gujarat.",
+      "You can call our direct customer support desk at +91 0000000000 during plant operating hours (Monday to Saturday: 9:00 AM – 6:30 PM), send us an email, or visit our manufacturing facility.",
   },
 ];
 
@@ -104,7 +104,7 @@ export default function ContactFAQs({ data }: ContactFAQsProps = {}) {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
-  const faqs = (data?.faqs && data.faqs.length > 0) ? data.faqs : DEFAULT_CONTACT_FAQS;
+  const faqs = DEFAULT_CONTACT_FAQS;
   const badge = data?.badge || "CLARITY & GUIDANCE";
   const subtitle =
     data?.subtitle ||

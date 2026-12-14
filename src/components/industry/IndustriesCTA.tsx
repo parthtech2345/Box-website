@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Phone, Sparkles, MessageSquare } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AnimatedWaveHeading from "@/components/ui/AnimatedWaveHeading";
@@ -86,20 +86,12 @@ export default function IndustriesCTA({ data }: IndustriesCTAProps) {
             {/* Right Buttons */}
             <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
               <Link
-                href="/#quote"
+                href="/contact"
                 className="group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#A65D32] hover:bg-[#8F4E28] text-white text-xs sm:text-sm font-bold tracking-wide uppercase transition-all shadow-xs hover:shadow-md active:scale-98"
               >
                 <span>Discuss Requirements</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
-
-              <a
-                href={`tel:${data?.phone?.replace(/\s+/g, "") || "+919876543210"}`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-white text-[#493629] text-xs sm:text-sm font-semibold border border-[#D1B48C]/70 hover:border-[#A65D32] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#A65D32]" />
-                <span>{data?.phone || "+91 98765 43210"}</span>
-              </a>
             </div>
           </div>
         </div>

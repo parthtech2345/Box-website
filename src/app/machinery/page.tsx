@@ -68,9 +68,6 @@ async function MachineryPageContent() {
 
       {/* 4. Why Our Machinery Matters: Supporting Consistent Manufacturing */}
       <WhyMachineryMatters data={whyMatters} />
-
-      {/* 5. Final CTA */}
-      <MachineryCTA data={cta?.listing} />
     </>
   );
 }
